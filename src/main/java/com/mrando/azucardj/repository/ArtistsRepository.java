@@ -13,6 +13,6 @@ import com.mrando.azucardj.model.Artist;
 public interface ArtistsRepository extends JpaRepository<Artist, Integer> {
     @Query("SELECT a FROM Artist a WHERE a.name = ?1")
     Optional<Artist> findByName(String name);
-    @Query("SELECT a FROM Artist a JOIN a.genre g WHERE g.id = ?1")
+    @Query("SELECT a FROM Artist a JOIN a.genres g WHERE g.id = ?1")
     List<Artist> findByGenre(Integer idGenre);
 }

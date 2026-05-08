@@ -6,7 +6,7 @@ import java.util.Optional;
 
 public interface IArtistsService {
     List<Artist> fetch();
-    void save(Artist artist);
+    Optional<Artist> save(Artist artist);
     Optional<Artist> findById(Integer id);
     Optional<Artist> findByName(String name);
     List<Artist> findByGenre(Integer idGenre);

@@ -20,7 +20,7 @@ public class Artist {
   private String name;
   @ManyToMany(targetEntity = Genre.class, fetch = FetchType.EAGER)
   @JoinTable(name = "artist_genre", joinColumns = @JoinColumn(name = "id_artist"), inverseJoinColumns = @JoinColumn(name = "id_genre"))
-  private List<Genre> genre;
+  private List<Genre> genres;
 
   public int getId() {
     return id;
@@ -30,13 +30,13 @@ public class Artist {
     return name;
   }
 
-  public List<Genre> getGenre() {
-    return genre;
+  public List<Genre> getGenres() {
+    return genres;
   }
 
   public Artist update(Artist artist) {
     this.name = artist.getName();
-    this.genre = artist.getGenre();
+    this.genres = artist.getGenres();
     return this;
   }
 
@@ -44,7 +44,7 @@ public class Artist {
     return "Artist{" +
       "id=" + id +
       ", name='" + name + '\'' +
-      ", genre=" + genre +
+      ", genre=" + genres +
       '}';
   }
 }

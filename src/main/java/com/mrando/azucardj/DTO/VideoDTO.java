@@ -1,0 +1,19 @@
+package com.mrando.azucardj.DTO;
+
+import com.mrando.azucardj.model.Video;
+
+  public record VideoDTO(
+      int id,
+      String name,
+      String url
+  ) {
+    public VideoDTO(Video video) {
+        this(
+          video.getId(),
+          video.getUrl(),
+          video.getName()
+        );
+    }
+  }
+
+

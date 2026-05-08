@@ -29,7 +29,7 @@ public class Theme {
   private List<Artist> artist;
   @ManyToMany(targetEntity = Genre.class, fetch = FetchType.EAGER)
   @JoinTable(name = "theme_genre", joinColumns = @JoinColumn(name = "id_theme"), inverseJoinColumns = @JoinColumn(name = "id_genre"))
-  private List<Genre> genre;
+  private List<Genre> genres;
 
   public int getId() {
     return id;
@@ -47,8 +47,8 @@ public class Theme {
     return artist;
   }
 
-  public List<Genre> getGenre() {
-    return genre;
+  public List<Genre> getGenres() {
+    return genres;
   }
 
   public Theme updateTheme(Theme theme) {
@@ -58,8 +58,8 @@ public class Theme {
       this.video = theme.getVideo();
     if(theme.getArtist() != null && !theme.getArtist().isEmpty())
       this.artist = theme.getArtist();
-    if(theme.getGenre() != null && !theme.getGenre().isEmpty())
-      this.genre = theme.getGenre();
+    if(theme.getGenres() != null && !theme.getGenres().isEmpty())
+      this.genres = theme.getGenres();
     return this;
   }
 
@@ -69,7 +69,7 @@ public class Theme {
       ", idVideo=" + video.getId() +
       ", name='" + name + '\'' +
       ", idArtist=" + artist +
-      ", idGenre=" + genre +
+      ", idGenre=" + genres +
       '}';
   }
 

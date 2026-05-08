@@ -22,23 +22,23 @@ public class ArtistsService implements IArtistsService {
     }
 
     @Override
-    public void save(Artist artist) {
-        artistsRepository.save(artist);
+    public Optional<Artist> save(Artist artist) {
+        return Optional.of(artistsRepository.save(artist));
     }
 
     @Override
     public Optional<Artist> findById(Integer id) {
-		return artistsRepository.findById(id);
+		    return artistsRepository.findById(id);
     }
 
     @Override
     public Optional<Artist> findByName(String name) {
-		return artistsRepository.findByName(name);
+		    return artistsRepository.findByName(name);
     }
 
     @Override
     public List<Artist> findByGenre(Integer idGenre) {
-		return artistsRepository.findByGenre(idGenre);
+		    return artistsRepository.findByGenre(idGenre);
     }
 
 }
