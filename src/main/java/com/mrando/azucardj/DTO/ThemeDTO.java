@@ -38,9 +38,9 @@ import java.util.List;
       }
     }
 
-    public List<ArtistDTO> getArtists() {
+    public List<ArtistThemeDTO> getArtists() {
       return artists.stream().map(
-          artist -> new ArtistDTO(artist.id(), artist.name(), null)
+          artist -> new ArtistThemeDTO(artist.id(), artist.name())
       ).toList();
     }
 

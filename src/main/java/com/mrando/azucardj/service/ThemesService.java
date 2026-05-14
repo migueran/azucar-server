@@ -7,6 +7,7 @@ import java.util.Optional;
 import com.mrando.azucardj.DTO.ArtistDTO;
 import com.mrando.azucardj.DTO.ThemeDTO;
 import com.mrando.azucardj.DTO.VideoDTO;
+import com.mrando.azucardj.DTO.ThemeDTO.ArtistThemeDTO;
 import com.mrando.azucardj.model.Artist;
 import com.mrando.azucardj.model.Genre;
 import com.mrando.azucardj.model.Theme;
@@ -49,9 +50,7 @@ public class ThemesService implements IThemesService {
     public ThemeDTO save(ThemeDTO theme) {
         VideoDTO videoDTO = videoService.save(theme.video());
         Video video = new Video(videoDTO.id(), videoDTO.name(), videoDTO.url());
-        List<ArtistDTO> artistsDTO = theme.getArtists().stream().map(
-            ar -> artistsService.save(ar)
-        ).toList();
+        List<ArtistThemeDTO> artistsDTO = theme.getArtists();
         List<Artist> artists = artistsDTO.stream().map(
             a -> new Artist(a.id(), a.name())
         ).toList();
@@ -68,9 +67,7 @@ public class ThemesService implements IThemesService {
         Optional<Theme> themeOptional = themesRepository.findById(idTheme);
         VideoDTO videoDTO = videoService.save(theme.video());
         Video video = new Video(videoDTO.id(), videoDTO.name(), videoDTO.url());
-        List<ArtistDTO> artistsDTO = theme.getArtists().stream().map(
-            ar -> artistsService.save(ar)
-        ).toList();
+        List<ArtistThemeDTO> artistsDTO = theme.getArtists();
         List<Artist> artists = artistsDTO.stream().map(
             a -> new Artist(a.id(), a.name())
         ).toList();

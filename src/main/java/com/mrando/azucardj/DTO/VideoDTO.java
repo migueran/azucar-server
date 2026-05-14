@@ -10,8 +10,8 @@ import com.mrando.azucardj.model.Video;
     public VideoDTO(Video video) {
         this(
           video.getId(),
-          video.getUrl(),
-          video.getName()
+          video.getName(),
+          video.getUrl()
         );
     }
   }
