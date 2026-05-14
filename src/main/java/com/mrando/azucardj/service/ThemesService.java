@@ -1,11 +1,16 @@
 package com.mrando.azucardj.service;
 
 import com.mrando.azucardj.repository.ThemesRepository;
-// import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
+import com.mrando.azucardj.DTO.ArtistDTO;
+import com.mrando.azucardj.DTO.ThemeDTO;
+import com.mrando.azucardj.DTO.VideoDTO;
+import com.mrando.azucardj.model.Artist;
+import com.mrando.azucardj.model.Genre;
 import com.mrando.azucardj.model.Theme;
+import com.mrando.azucardj.model.Video;
 import com.mrando.azucardj.service.Interfaces.IThemesService;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,84 +19,96 @@ import org.springframework.stereotype.Service;
 @Service
 public class ThemesService implements IThemesService {
 
-    // private List<Theme> ThemesMocka = null;
-    // ThemesService() {
-    //     ThemesMocka = new LinkedList<Theme>();
-    //     ThemesMocka.add( new Theme(
-    //         301, 401, "Bohemian Rhapsody", 201, 501
-    //     ));
-    //     ThemesMocka.add(new Theme(
-    //         302, 402, "Imagine", 202, 502)
-    //     );
-    //     ThemesMocka.add(new Theme(
-    //         303, 403, "Hotel California", 203, 503)
-    //     );
-    //     ThemesMocka.add(new Theme(
-    //         304, 404, "Stairway to Heaven", 204, 504)
-    //     );
-    //     ThemesMocka.add(new Theme(
-    //         305, 405, "Smells Like Teen Spirit", 205, 505)
-    //     );
-    //     ThemesMocka.add(new Theme(
-    //         306, 406, "Billie Jean", 206, 506)
-    //     );
-    //     ThemesMocka.add(new Theme(
-    //         307, 407, "Like a Rolling Stone", 207, 507)
-    //     );
-    //     ThemesMocka.add(new Theme(
-    //         308, 408, "Hey Jude", 208, 508)
-    //     );
-    //     ThemesMocka.add(new Theme(
-    //         309, 409, "Purple Rain", 209, 509)
-    //     );
-    //     ThemesMocka.add(new Theme(
-    //         310, 410, "Wonderwall", 210, 510)
-    //     );
-    // }
-
     @Autowired
     private ThemesRepository themesRepository;
 
-    @Override
-    public List<Theme> fetch() {
-        return themesRepository.findAll();
+    @Autowired
+    private ArtistsService artistsService;
+
+    @Autowired
+    private VideosService videoService;
+
+    ThemesService(
+        ThemesRepository themesRepository,
+        VideosService videoService,
+        ArtistsService artistsService
+    ) {
+        this.themesRepository = themesRepository;
+        this.videoService = videoService;
+        this.artistsService = artistsService;
     }
 
     @Override
-    public Theme save(Theme theme) {
-        return themesRepository.save(theme);
+    public List<ThemeDTO> fetch() {
+        return themesRepository.findAll().stream().map(
+            ThemeDTO::new
+        ).toList();
     }
 
     @Override
-    public Theme update(Integer idTheme, Theme theme) {
+    public ThemeDTO save(ThemeDTO theme) {
+        VideoDTO videoDTO = videoService.save(theme.video());
+        Video video = new Video(videoDTO.id(), videoDTO.name(), videoDTO.url());
+        List<ArtistDTO> artistsDTO = theme.getArtists().stream().map(
+            ar -> artistsService.save(ar)
+        ).toList();
+        List<Artist> artists = artistsDTO.stream().map(
+            a -> new Artist(a.id(), a.name())
+        ).toList();
+        List<Genre> genres = theme.genres().stream().map(
+            genreDTO -> new Genre(genreDTO.id(), genreDTO.name())
+        ).toList();
+        Theme newTheme = new Theme();
+        newTheme.updateTheme(theme.name(), video, artists, genres);
+        return new ThemeDTO(themesRepository.save(newTheme));
+    }
+
+    @Override
+    public ThemeDTO update(Integer idTheme, ThemeDTO theme) {
         Optional<Theme> themeOptional = themesRepository.findById(idTheme);
+        VideoDTO videoDTO = videoService.save(theme.video());
+        Video video = new Video(videoDTO.id(), videoDTO.name(), videoDTO.url());
+        List<ArtistDTO> artistsDTO = theme.getArtists().stream().map(
+            ar -> artistsService.save(ar)
+        ).toList();
+        List<Artist> artists = artistsDTO.stream().map(
+            a -> new Artist(a.id(), a.name())
+        ).toList();
+        List<Genre> genres = theme.genres().stream().map(
+            genreDTO -> new Genre(genreDTO.id(), genreDTO.name())
+        ).toList();
         if (themeOptional.isPresent()) {
             Theme existingTheme = themeOptional.get();
-            existingTheme.updateTheme(theme);
-            return themesRepository.save(existingTheme);
+            existingTheme.updateTheme(theme.name(), video, artists, genres);;
+            return new ThemeDTO(themesRepository.save(existingTheme));
         }
         return null;
     }
 
     @Override
-    public Optional<Theme> findById(Integer idTheme) {
-        return themesRepository.findById(idTheme);
+    public Optional<ThemeDTO> findById(Integer idTheme) {
+        return themesRepository.findById(idTheme).map(ThemeDTO::new);
     }
 
     @Override
-    public List<Theme> findByGenre(Integer idGenre) {
-        return themesRepository.findByGenre(idGenre);
+    public List<ThemeDTO> findByGenre(String nameGenre) {
+        return themesRepository.findByGenre(nameGenre).stream().map(
+            ThemeDTO::new
+        ).toList();
     }
 
     @Override
-    public List<Theme> findByArtist(Integer idArtist) {
-        return themesRepository.findByArtist(idArtist);
+    public List<ThemeDTO> findByArtist(String nameArtist) {
+        return themesRepository.findByArtist(nameArtist).stream().map(
+            ThemeDTO::new
+        ).toList();
     }
 
     @Override
-    public List<Theme> findByName(String name) {
-        return themesRepository.findByName(name);
+    public List<ThemeDTO> findByName(String name) {
+        return themesRepository.findByName(name).reversed().stream().map(
+            ThemeDTO::new
+        ).toList();
     }
-
 
 }

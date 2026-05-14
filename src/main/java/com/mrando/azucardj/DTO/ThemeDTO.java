@@ -1,13 +1,14 @@
 package com.mrando.azucardj.DTO;
 
+import com.mrando.azucardj.model.Artist;
 import com.mrando.azucardj.model.Theme;
 import java.util.List;
 
   public record ThemeDTO(
-      int id,
+      Integer id,
       String name,
       VideoDTO video,
-      List<ArtistDTO> artists,
+      List<ArtistThemeDTO> artists,
       List<GenreDTO> genres
   ) {
     public ThemeDTO(Theme newTheme) {
@@ -15,8 +16,8 @@ import java.util.List;
         newTheme.getId(),
         newTheme.getName(),
         new VideoDTO( newTheme.getVideo() ),
-        newTheme.getArtist().stream().map(
-          artist -> new ArtistDTO(artist)
+        newTheme.getArtists().stream().map(
+          artist -> new ArtistThemeDTO(artist)
         ).toList(),
         newTheme.getGenres().stream().map(
           genre -> new GenreDTO(genre)
@@ -24,8 +25,23 @@ import java.util.List;
       );
     }
 
+    public record ArtistThemeDTO(
+      Integer id,
+      String name
+    ) {
+
+      ArtistThemeDTO(Artist artist) {
+        this(
+          artist.getId(),
+          artist.getName()
+        );
+      }
+    }
+
     public List<ArtistDTO> getArtists() {
-      return artists;
+      return artists.stream().map(
+          artist -> new ArtistDTO(artist.id(), artist.name(), null)
+      ).toList();
     }
 
     public List<GenreDTO> getGenres() {

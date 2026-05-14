@@ -12,7 +12,7 @@ enum RoleType {
 }
 
 public record RoleDTO(
-  int id,
+  Integer id,
   RoleType name
 ) {}
 

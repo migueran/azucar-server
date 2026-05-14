@@ -12,15 +12,20 @@ import jakarta.persistence.Table;
 public class Role {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
   @Column(nullable = false, unique = true)
   private String role;
+  // private RoleType role;
 
-  public void setId(int id) {
+  // public enum RoleType {
+  //     ADMIN, CREATOR, WRITER
+  // }
+
+  public void setId(Integer id) {
     this.id = id;
   }
 
-  public int getId() {
+  public Integer getId() {
     return id;
   }
 
@@ -29,7 +34,7 @@ public class Role {
   }
 
   public String getRole() {
-    return role;
+    return this.role;
   }
 
   @Override

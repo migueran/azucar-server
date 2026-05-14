@@ -3,11 +3,11 @@ package com.mrando.azucardj.DTO;
 import com.mrando.azucardj.model.Genre;
 
 public record GenreDTO(
-    int id,
+    Integer id,
     String name
 ) {
 
-  public GenreDTO(int id, String name) {
+  public GenreDTO(Integer id, String name) {
     this.id = id;
     this.name = name;
   }

@@ -3,7 +3,7 @@ package com.mrando.azucardj.DTO;
 import com.mrando.azucardj.model.Video;
 
   public record VideoDTO(
-      int id,
+      Integer id,
       String name,
       String url
   ) {

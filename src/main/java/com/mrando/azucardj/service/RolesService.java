@@ -54,7 +54,7 @@ public class RolesService implements IRolesService {
   public Role findByRole(String name) {
     List<Role> rolesList = (List<Role>) repoRoles.findAll();
     for (Role role : rolesList) {
-        if (role.getRole().toLowerCase().equals(name.replace("-", " ").toLowerCase())) {
+        if (role.getRole().toString().equals(name.replace("-", " ").toUpperCase())) {
             return role;
         }
     }

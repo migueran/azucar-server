@@ -61,4 +61,8 @@ public class GenresService implements IGenresService {
         }
         return null;
     }
+
+    public List<Genre> formatGenres(List<Integer> ids) {
+        return (List<Genre>) repoGenres.findAllById(ids);
+    }
 }

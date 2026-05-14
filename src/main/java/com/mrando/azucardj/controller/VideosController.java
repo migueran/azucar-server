@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import com.mrando.azucardj.DTO.VideoDTO;
 import com.mrando.azucardj.model.Video;
 import com.mrando.azucardj.service.VideosService;
 
@@ -46,19 +47,20 @@ public class VideosController {
     @PostMapping
     @Operation(summary = "Crear video", description = "Registra un nuevo video")
     @ApiResponse(responseCode = "200", description = "Video creado exitosamente")
-    public void save(@RequestBody Video video) {
-        videoService.save(video);
+    public VideoDTO save(@RequestBody Video video) {
+        return videoService.save(new VideoDTO(video));
     }
 
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar video", description = "Actualiza los datos de un video existente")
     @ApiResponse(responseCode = "200", description = "Video actualizado exitosamente")
-    public void update(@PathVariable Integer id, @RequestBody Video video) {
+    public VideoDTO update(@PathVariable Integer id, @RequestBody VideoDTO video) {
         Video existingVideo = videoService.findById(id);
         if (existingVideo != null) {
             Video updatedVideo = existingVideo.update(video);
-            videoService.save(updatedVideo);
+            return videoService.save(new VideoDTO(updatedVideo));
         }
+        return null;
     }
 
     @DeleteMapping("/{id}")

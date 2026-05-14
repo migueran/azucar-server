@@ -22,7 +22,7 @@ import jakarta.persistence.Table;
 public class DjList {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
   private String name;
   @ManyToMany(targetEntity = User.class, fetch = FetchType.LAZY)
   @JoinTable(name = "djlist_owner", joinColumns = @JoinColumn(name = "id_djlist"), inverseJoinColumns = @JoinColumn(name = "id_owner"))
@@ -36,11 +36,11 @@ public class DjList {
 )
   private List<Item> items;
 
-  public int getId() {
+  public Integer getId() {
     return id;
   }
 
-  public void setId(int id) {
+  public void setId(Integer id) {
     this.id = id;
   }
 
@@ -52,7 +52,7 @@ public class DjList {
     this.name = name;
   }
 
-  public List<User> getidOwner() {
+  public List<User> getIdOwner() {
     return owner;
   }
 

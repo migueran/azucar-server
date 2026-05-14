@@ -3,7 +3,7 @@ package com.mrando.azucardj.DTO;
 import java.util.List;
 
 public record ItemDTO(
-  int id,
+  Integer id,
   String description,
   String nameTheme,
   List<ArtistDTO> artists,
@@ -13,7 +13,7 @@ public record ItemDTO(
 ) {
 
   public ItemDTO(
-    int id,
+    Integer id,
     String description,
     String nameTheme,
     List<ArtistDTO> artists,
@@ -30,22 +30,22 @@ public record ItemDTO(
     this.videoUrl = videoUrl;
   }
 
-  public ItemDTO(
-    int id,
-    ThemeDTO theme,
-    String description,
-    String nameTheme,
-    String imageUrl
-  ) {
-    this(
-      id,
-      description,
-      nameTheme != null ? nameTheme : theme.name(),
-      theme.artists(),
-      theme.genres(),
-      imageUrl,
-      theme.video().url()
-    );
-  }
+  // public ItemDTO(
+  //   Integer id,
+  //   ThemeDTO theme,
+  //   String description,
+  //   String nameTheme,
+  //   String imageUrl
+  // ) {
+  //   this(
+  //     id,
+  //     description,
+  //     nameTheme != null ? nameTheme : theme.name(),
+  //     theme.artists(),
+  //     theme.genres(),
+  //     imageUrl,
+  //     theme.video().url()
+  //   );
+  // };
 
 }

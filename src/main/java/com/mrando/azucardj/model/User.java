@@ -26,7 +26,8 @@ import jakarta.persistence.Table;
 public class User {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
+  @Column(unique = true)
   private String username;
   private String password;
   private int status;
@@ -49,11 +50,11 @@ public class User {
   @Column(name = "updated_at", columnDefinition = "TIMESTAMP")
   private LocalDateTime updatedAt;
 
-  public int getId() {
+  public Integer getId() {
     return id;
   }
 
-  public void setId(int id) {
+  public void setId(Integer id) {
     this.id = id;
   }
 

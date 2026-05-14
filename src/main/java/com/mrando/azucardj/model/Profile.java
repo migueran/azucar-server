@@ -18,7 +18,7 @@ import jakarta.persistence.Table;
 public class Profile {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
   private String name;
   @Column(name = "last_name")
   private String lastName;
@@ -31,11 +31,11 @@ public class Profile {
   @JsonManagedReference
   private List<Contact> contact;
 
-  public void setId(int id) {
+  public void setId(Integer id) {
     this.id = id;
   }
 
-  public int getId() {
+  public Integer getId() {
     return id;
   }
 

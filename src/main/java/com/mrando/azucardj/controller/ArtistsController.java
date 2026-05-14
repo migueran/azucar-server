@@ -2,6 +2,8 @@ package com.mrando.azucardj.controller;
 
 import java.util.List;
 import java.util.Optional;
+
+import com.mrando.azucardj.DTO.ArtistDTO;
 import com.mrando.azucardj.model.Artist;
 import com.mrando.azucardj.service.ArtistsService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -28,8 +30,8 @@ public class ArtistsController {
     @PostMapping
     @Operation(summary = "Crear artista", description = "Registra un nuevo artista")
     @ApiResponse(responseCode = "200", description = "Artista creado exitosamente")
-    public void save(@RequestBody Artist artist) {
-        artistsService.save(artist);
+    public ArtistDTO save(@RequestBody ArtistDTO artist) {
+        return artistsService.save(artist);
     }
 
     @GetMapping("/{id}")
@@ -58,12 +60,11 @@ public class ArtistsController {
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar artista", description = "Actualiza los datos de un artista existente")
     @ApiResponse(responseCode = "200", description = "Artista actualizado exitosamente")
-    public void update(@PathVariable Integer id, @RequestBody Artist artist) {
+    public ArtistDTO update(@PathVariable Integer id, @RequestBody ArtistDTO artist) {
         Optional<Artist> existingArtist = artistsService.findById(id);
-        if (existingArtist.isPresent()) {
-            Artist updatedArtist = existingArtist.get().update(artist);
-            artistsService.save(updatedArtist);
-        }
+         if (existingArtist.isPresent())
+             return artistsService.update(id, artist);
+         return null;
     }
 
 }

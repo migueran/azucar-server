@@ -21,7 +21,7 @@ import jakarta.persistence.Table;
 public class Item {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
   @Column(name = "init_time")
   private int initTime;
   @Column(name = "end_time")
@@ -36,11 +36,11 @@ public class Item {
   @JoinColumn(name = "djLists_id")
   private DjList djLists;
 
-  public int getId() {
+  public Integer getId() {
     return id;
   }
 
-  public void setId(int id) {
+  public void setId(Integer id) {
     this.id = id;
   }
 

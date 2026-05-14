@@ -16,11 +16,18 @@ import jakarta.persistence.Table;
 public class Artist {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
   private String name;
   @ManyToMany(targetEntity = Genre.class, fetch = FetchType.EAGER)
   @JoinTable(name = "artist_genre", joinColumns = @JoinColumn(name = "id_artist"), inverseJoinColumns = @JoinColumn(name = "id_genre"))
   private List<Genre> genres;
+
+  public Artist() {}
+
+  public Artist(Integer id, String name) {
+    this.id = id;
+    this.name = name;
+  }
 
   public int getId() {
     return id;
@@ -30,8 +37,16 @@ public class Artist {
     return name;
   }
 
+  public void setName(String name) {
+    this.name = name;
+  }
+
   public List<Genre> getGenres() {
     return genres;
+  }
+
+  public void setGenres(List<Genre> genres) {
+    this.genres = genres;
   }
 
   public Artist update(Artist artist) {

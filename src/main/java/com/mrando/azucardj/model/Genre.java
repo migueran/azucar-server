@@ -17,7 +17,7 @@ import jakarta.persistence.Table;
 public class Genre {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
   @Column(nullable = false, unique = true)
   private String name;
   // @ManyToMany(targetEntity = Artist.class, fetch = FetchType.LAZY)
@@ -27,7 +27,20 @@ public class Genre {
   // @JoinTable(name = "theme_genre", joinColumns = @JoinColumn(name = "id_genre"), inverseJoinColumns = @JoinColumn(name = "id_theme"))
   // private List<Theme> themes;
 
-  public int getId() {
+  public Genre() {}
+
+  public Genre(Integer id, String name) {
+    this.id = id;
+    this.name = name;
+  }
+
+  public Genre update(Genre genre) {
+     if(genre.getName() != null)
+       this.name = genre.getName();
+     return this;
+  }
+
+  public Integer getId() {
     return id;
   }
 

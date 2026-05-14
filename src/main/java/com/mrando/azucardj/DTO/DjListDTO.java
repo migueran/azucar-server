@@ -3,7 +3,7 @@ package com.mrando.azucardj.DTO;
 import java.util.List;
 
 public record DjListDTO(
-  int id,
+  Integer id,
   String name,
   String description,
   int idOwner,
@@ -12,7 +12,7 @@ public record DjListDTO(
 ) {
 
   public DjListDTO(
-    int id,
+    Integer id,
     String name,
     String description,
     UserProfileDTO oner,

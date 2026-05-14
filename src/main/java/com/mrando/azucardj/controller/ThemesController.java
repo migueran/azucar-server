@@ -2,7 +2,8 @@ package com.mrando.azucardj.controller;
 
 import java.util.List;
 import java.util.Optional;
-import com.mrando.azucardj.model.Theme;
+
+import com.mrando.azucardj.DTO.ThemeDTO;
 import com.mrando.azucardj.service.ThemesService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -22,7 +23,7 @@ public class ThemesController {
     @GetMapping
     @Operation(summary = "Listar temas", description = "Retorna todos los temas musicales")
     @ApiResponse(responseCode = "200", description = "Lista de temas obtenida exitosamente")
-    public List<Theme> fetch() {
+    public List<ThemeDTO> fetch() {
         try {
             return themesService.fetch();
         } catch (Exception e) {
@@ -33,9 +34,9 @@ public class ThemesController {
     @PostMapping
     @Operation(summary = "Crear tema", description = "Registra un nuevo tema musical")
     @ApiResponse(responseCode = "200", description = "Tema creado exitosamente")
-    public void save(@RequestBody Theme theme) {
+    public ThemeDTO save(@RequestBody ThemeDTO theme) {
         try {
-            themesService.save(theme);
+            return themesService.save(theme);
         } catch (Exception e) {
             throw new RuntimeException("Error al crear el tema", e);
         }
@@ -44,9 +45,9 @@ public class ThemesController {
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar tema", description = "Actualiza un tema musical existente")
     @ApiResponse(responseCode = "200", description = "Tema actualizado exitosamente")
-    public void update(@PathVariable Integer id, @RequestBody Theme theme) {
+    public ThemeDTO update(@PathVariable Integer id, @RequestBody ThemeDTO theme) {
         try {
-            themesService.update(id, theme);
+            return themesService.update(id, theme);
         } catch (Exception e) {
             throw new RuntimeException("Error al actualizar el tema", e);
         }
@@ -56,7 +57,7 @@ public class ThemesController {
     @Operation(summary = "Buscar tema por ID", description = "Retorna un tema dado su ID")
     @ApiResponse(responseCode = "200", description = "Tema encontrado")
     @ApiResponse(responseCode = "404", description = "Tema no encontrado")
-    public Optional<Theme> getById(@PathVariable Integer id) {
+    public Optional<ThemeDTO> getById(@PathVariable Integer id) {
         try {
             return themesService.findById(id);
         } catch (Exception e) {
@@ -67,7 +68,7 @@ public class ThemesController {
     @GetMapping("/name/{name}")
     @Operation(summary = "Buscar temas por nombre", description = "Retorna temas que coincidan con el nombre dado")
     @ApiResponse(responseCode = "200", description = "Lista de temas obtenida exitosamente")
-    public List<Theme> getByName(@PathVariable String name) {
+    public List<ThemeDTO> getByName(@PathVariable String name) {
         try {
             return themesService.findByName(name);
         } catch (Exception e) {
@@ -75,23 +76,23 @@ public class ThemesController {
         }
     }
 
-    @GetMapping("/artist/{idArtist}")
-    @Operation(summary = "Buscar temas por artista", description = "Retorna temas asociados a un artista dado su ID")
+    @GetMapping("/artist/{nameArtist}")
+    @Operation(summary = "Buscar temas por artista", description = "Retorna temas asociados a un artista dado su nombre")
     @ApiResponse(responseCode = "200", description = "Temas del artista obtenidos exitosamente")
-    public List<Theme> getByArtist(@PathVariable Integer idArtist) {
+    public List<ThemeDTO> getByArtist(@PathVariable String nameArtist) {
         try {
-            return themesService.findByArtist(idArtist);
+            return themesService.findByArtist(nameArtist);
         } catch (Exception e) {
             throw new RuntimeException("Error al obtener los temas por artista", e);
         }
     }
 
-    @GetMapping("/genre/{idGenre}")
-    @Operation(summary = "Buscar temas por género", description = "Retorna temas asociados a un género dado su ID")
+    @GetMapping("/genre/{nameGenre}")
+    @Operation(summary = "Buscar temas por género", description = "Retorna temas asociados a un género dado su nombre")
     @ApiResponse(responseCode = "200", description = "Temas del género obtenidos exitosamente")
-    public List<Theme> getByGenre(@PathVariable Integer idGenre) {
+    public List<ThemeDTO> getByGenre(@PathVariable String nameGenre) {
         try {
-            return themesService.findByGenre(idGenre);
+            return themesService.findByGenre(nameGenre);
         } catch (Exception e) {
             throw new RuntimeException("Error al obtener los temas por género", e);
         }

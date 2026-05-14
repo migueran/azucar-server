@@ -15,7 +15,7 @@ import jakarta.persistence.Table;
 public class Contact {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
   @ManyToOne(targetEntity = Network.class)
   @JoinColumn(name = "network_id")
   private Network network;
@@ -25,7 +25,7 @@ public class Contact {
   @JoinColumn(name = "profile_id")
   private Profile profile;
 
-  public int getId() {
+  public Integer getId() {
     return id;
   }
 

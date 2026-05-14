@@ -16,7 +16,7 @@ import jakarta.persistence.Table;
 public class Network {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
   @Column(nullable = false, unique = true)
   private String name;
   @OneToMany(
@@ -26,7 +26,7 @@ public class Network {
   )
   private List<Contact> contact;
 
-  public int getId() {
+  public Integer getId() {
     return id;
   }
 

@@ -1,6 +1,7 @@
 package com.mrando.azucardj.security;
 
 import com.mrando.azucardj.auth.JwtAuthFilter;
+//import com.mrando.azucardj.model.Role.RoleType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -37,8 +38,6 @@ public class DatabaseWebSecurity {
       .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
       .authorizeHttpRequests(authz -> authz
         .requestMatchers("/", "/auth/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
-        .requestMatchers("/artists**", "/contacts**", "/lists**", "/genres/**", "/items/**", "/networks/**", "/themes/**", "/videos/**").hasAnyAuthority("admin", "creator", "visitor")
-        .requestMatchers("/users", "/roles/**").hasAuthority("admin")
         .anyRequest().authenticated()
       )
       .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
