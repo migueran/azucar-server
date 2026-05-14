@@ -5,13 +5,11 @@ import com.mrando.azucardj.service.Interfaces.IArtistsService;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Stream;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.mrando.azucardj.DTO.ArtistDTO;
-import com.mrando.azucardj.DTO.GenreDTO;
 import com.mrando.azucardj.model.Artist;
 import com.mrando.azucardj.model.Genre;
 

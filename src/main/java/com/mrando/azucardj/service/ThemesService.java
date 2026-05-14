@@ -4,7 +4,6 @@ import com.mrando.azucardj.repository.ThemesRepository;
 import java.util.List;
 import java.util.Optional;
 
-import com.mrando.azucardj.DTO.ArtistDTO;
 import com.mrando.azucardj.DTO.ThemeDTO;
 import com.mrando.azucardj.DTO.VideoDTO;
 import com.mrando.azucardj.DTO.ThemeDTO.ArtistThemeDTO;
@@ -24,19 +23,14 @@ public class ThemesService implements IThemesService {
     private ThemesRepository themesRepository;
 
     @Autowired
-    private ArtistsService artistsService;
-
-    @Autowired
     private VideosService videoService;
 
     ThemesService(
         ThemesRepository themesRepository,
-        VideosService videoService,
-        ArtistsService artistsService
+        VideosService videoService
     ) {
         this.themesRepository = themesRepository;
         this.videoService = videoService;
-        this.artistsService = artistsService;
     }
 
     @Override
