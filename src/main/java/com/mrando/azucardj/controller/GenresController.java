@@ -1,6 +1,7 @@
 package com.mrando.azucardj.controller;
 
 import java.util.List;
+import com.mrando.azucardj.DTO.GenreDTO;
 import com.mrando.azucardj.model.Genre;
 import com.mrando.azucardj.service.GenresService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -23,14 +24,14 @@ public class GenresController {
     @GetMapping
     @Operation(summary = "Listar géneros", description = "Retorna todos los géneros musicales")
     @ApiResponse(responseCode = "200", description = "Lista de géneros obtenida exitosamente")
-    public List<Genre> fetch() {
+    public List<GenreDTO> fetch() {
         return genresService.fetch();
     }
 
     @PostMapping
     @Operation(summary = "Crear género", description = "Registra un nuevo género musical")
     @ApiResponse(responseCode = "200", description = "Género creado exitosamente")
-    public void save(
+    public Genre save(
         @RequestBody Genre genre,
         @AuthenticationPrincipal UserDetails userDetails
     ) {
@@ -39,14 +40,14 @@ public class GenresController {
                 .toList();
         if ( !userRole.contains("admin"))
             throw new RuntimeException("Acceso denegado: solo administradores pueden crear géneros musicales");
-        genresService.save(genre);
+        return genresService.save(genre);
     }
 
     @GetMapping("/{idGenre}")
     @Operation(summary = "Buscar género por ID", description = "Retorna un género dado su ID")
     @ApiResponse(responseCode = "200", description = "Género encontrado")
     @ApiResponse(responseCode = "404", description = "Género no encontrado")
-    public Genre getById(@PathVariable Integer idGenre) {
+    public GenreDTO getById(@PathVariable Integer idGenre) {
         return genresService.findById(idGenre);
     }
 
@@ -54,7 +55,7 @@ public class GenresController {
     @Operation(summary = "Buscar género por nombre", description = "Retorna un género dado su nombre")
     @ApiResponse(responseCode = "200", description = "Género encontrado")
     @ApiResponse(responseCode = "404", description = "Género no encontrado")
-    public Genre getByNane(@PathVariable String name) {
+    public GenreDTO getByNane(@PathVariable String name) {
         return genresService.findByName(name);
     }
 

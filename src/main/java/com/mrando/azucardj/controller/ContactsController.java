@@ -8,12 +8,12 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import com.mrando.azucardj.DTO.ContactDTO;
+import com.mrando.azucardj.DTO.UserProfileDTO;
 import com.mrando.azucardj.service.ContactsService;
-import com.mrando.azucardj.auth.AuthService;
+import com.mrando.azucardj.service.UsersService;
+//import com.mrando.azucardj.auth.AuthService;
 import com.mrando.azucardj.model.Contact;
-import com.mrando.azucardj.model.Profile;
-import com.mrando.azucardj.model.User;
-
 
 @RestController
 @RequestMapping("/contacts")
@@ -22,13 +22,15 @@ public class ContactsController {
 
     @Autowired
     private ContactsService contactsService;
+    // @Autowired
+    // private AuthService authService;
     @Autowired
-    private AuthService authService;
+    private UsersService usersService;
 
     @GetMapping
     @Operation(summary = "Listar contactos", description = "Retorna todos los contactos registrados")
     @ApiResponse(responseCode = "200", description = "Lista de contactos obtenida exitosamente")
-    public List<Contact> fetch() {
+    public List<ContactDTO> fetch() {
         try {
             return contactsService.fetch();
         } catch (Exception e) {
@@ -37,7 +39,7 @@ public class ContactsController {
     }
 
     @GetMapping("/by-user/{userId}")
-    public List<Contact> getContactsByUserId(@PathVariable String userId) {
+    public List<ContactDTO> getContactsByUserId(@PathVariable String userId) {
         return contactsService.findByUserId(userId);
     }
 
@@ -74,7 +76,7 @@ public class ContactsController {
     @Operation(summary = "Buscar contacto por ID", description = "Retorna un contacto dado su ID")
     @ApiResponse(responseCode = "200", description = "Contacto encontrado")
     @ApiResponse(responseCode = "404", description = "Contacto no encontrado")
-    public Contact getById(@PathVariable Integer id) {
+    public ContactDTO getById(@PathVariable Integer id) {
         try {
             return contactsService.findById(id);
         } catch (Exception e) {
@@ -87,14 +89,14 @@ public class ContactsController {
     @ApiResponse(responseCode = "200", description = "Contacto eliminado exitosamente")
     @ApiResponse(responseCode = "404", description = "Contacto no encontrado")
     public void delete(@PathVariable Integer id, @AuthenticationPrincipal UserDetails userDetails) {
-        Contact exisContact = contactsService.findById(id);
+        // ContactDTO exisContact = contactsService.findById(id);
         String username = userDetails.getUsername();
-        User user = authService.getCurrentUser(username);
-        Profile profile = user.getProfile();
-        if (exisContact.getProfile().getId() != profile.getId())
-            throw new RuntimeException("El contacto no pertenece al usuario actual");
+        // Profile profile = user.getProfile();
+        UserProfileDTO userProfile = usersService.findDTOByUsername(username); //mrando
+        // if (exisContact.getProfile().getId() != profile.getId()) //mrando
+        //     throw new RuntimeException("El contacto no pertenece al usuario actual");
         try {
-            contactsService.delete(id);
+            contactsService.delete(id, userProfile); //mrando
         } catch (Exception e) {
             throw new RuntimeException("Error al eliminar el contacto", e);
         }

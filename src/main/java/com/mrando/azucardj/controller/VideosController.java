@@ -9,7 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import com.mrando.azucardj.DTO.VideoDTO;
-import com.mrando.azucardj.model.Video;
 import com.mrando.azucardj.service.VideosService;
 
 
@@ -24,7 +23,7 @@ public class VideosController {
     @GetMapping
     @Operation(summary = "Listar videos", description = "Retorna todos los videos registrados")
     @ApiResponse(responseCode = "200", description = "Lista de videos obtenida exitosamente")
-    public List<Video> fetch() {
+    public List<VideoDTO> fetch() {
         return videoService.fetch();
     }
 
@@ -32,7 +31,7 @@ public class VideosController {
     @Operation(summary = "Buscar video por ID", description = "Retorna un video dado su ID")
     @ApiResponse(responseCode = "200", description = "Video encontrado")
     @ApiResponse(responseCode = "404", description = "Video no encontrado")
-    public Video getById(@PathVariable Integer id) {
+    public VideoDTO getById(@PathVariable Integer id) {
         return videoService.findById(id);
     }
 
@@ -40,25 +39,24 @@ public class VideosController {
     @Operation(summary = "Buscar video por nombre", description = "Retorna un video dado su nombre")
     @ApiResponse(responseCode = "200", description = "Video encontrado")
     @ApiResponse(responseCode = "404", description = "Video no encontrado")
-    public Video getByName(@PathVariable String name, Model model) {
+    public VideoDTO getByName(@PathVariable String name, Model model) {
         return videoService.findByName(name);
     }
 
     @PostMapping
     @Operation(summary = "Crear video", description = "Registra un nuevo video")
     @ApiResponse(responseCode = "200", description = "Video creado exitosamente")
-    public VideoDTO save(@RequestBody Video video) {
-        return videoService.save(new VideoDTO(video));
+    public VideoDTO save(@RequestBody VideoDTO video) {
+        return videoService.save(video);
     }
 
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar video", description = "Actualiza los datos de un video existente")
     @ApiResponse(responseCode = "200", description = "Video actualizado exitosamente")
     public VideoDTO update(@PathVariable Integer id, @RequestBody VideoDTO video) {
-        Video existingVideo = videoService.findById(id);
+        VideoDTO existingVideo = videoService.findById(id);
         if (existingVideo != null) {
-            Video updatedVideo = existingVideo.update(video);
-            return videoService.save(new VideoDTO(updatedVideo));
+            return videoService.save(new VideoDTO(id, video.name(), video.url()));
         }
         return null;
     }

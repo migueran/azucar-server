@@ -1,10 +1,8 @@
 package com.mrando.azucardj.controller;
 
 import java.util.List;
-import java.util.Optional;
 
 import com.mrando.azucardj.DTO.ArtistDTO;
-import com.mrando.azucardj.model.Artist;
 import com.mrando.azucardj.service.ArtistsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -23,7 +21,7 @@ public class ArtistsController {
     @GetMapping
     @Operation(summary = "Listar artistas", description = "Retorna todos los artistas registrados")
     @ApiResponse(responseCode = "200", description = "Lista de artistas obtenida exitosamente")
-    public List<Artist> fetch() {
+    public List<ArtistDTO> fetch() {
         return artistsService.fetch();
     }
 
@@ -38,7 +36,7 @@ public class ArtistsController {
     @Operation(summary = "Buscar artista por ID", description = "Retorna un artista dado su ID")
     @ApiResponse(responseCode = "200", description = "Artista encontrado")
     @ApiResponse(responseCode = "404", description = "Artista no encontrado")
-    public Optional<Artist> getById(@PathVariable Integer id) {
+    public ArtistDTO getById(@PathVariable Integer id) {
         return artistsService.findById(id);
     }
 
@@ -46,14 +44,14 @@ public class ArtistsController {
     @Operation(summary = "Buscar artista por nombre", description = "Retorna un artista dado su nombre")
     @ApiResponse(responseCode = "200", description = "Artista encontrado")
     @ApiResponse(responseCode = "404", description = "Artista no encontrado")
-    public Optional<Artist> getByName(@PathVariable String name) {
+    public ArtistDTO getByName(@PathVariable String name) {
         return artistsService.findByName(name);
     }
 
     @GetMapping("/genre/{idGenre}")
     @Operation(summary = "Buscar artistas por género", description = "Retorna artistas que pertenecen al género indicado")
     @ApiResponse(responseCode = "200", description = "Lista de artistas obtenida exitosamente")
-    public List<Artist> getByGenre(@PathVariable Integer idGenre) {
+    public List<ArtistDTO> getByGenre(@PathVariable Integer idGenre) {
         return artistsService.findByGenre(idGenre);
     }
 
@@ -61,8 +59,8 @@ public class ArtistsController {
     @Operation(summary = "Actualizar artista", description = "Actualiza los datos de un artista existente")
     @ApiResponse(responseCode = "200", description = "Artista actualizado exitosamente")
     public ArtistDTO update(@PathVariable Integer id, @RequestBody ArtistDTO artist) {
-        Optional<Artist> existingArtist = artistsService.findById(id);
-         if (existingArtist.isPresent())
+        ArtistDTO existingArtist = artistsService.findById(id);
+         if (existingArtist != null)
              return artistsService.update(id, artist);
          return null;
     }

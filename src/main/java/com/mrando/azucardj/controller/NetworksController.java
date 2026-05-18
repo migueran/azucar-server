@@ -1,6 +1,7 @@
 package com.mrando.azucardj.controller;
 
 import java.util.List;
+import com.mrando.azucardj.DTO.NetworkDTO;
 import com.mrando.azucardj.model.Network;
 import com.mrando.azucardj.service.NetworksService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -22,7 +23,7 @@ public class NetworksController {
     @GetMapping
     @Operation(summary = "Listar redes", description = "Retorna todas las redes sociales registradas")
     @ApiResponse(responseCode = "200", description = "Lista de redes obtenida exitosamente")
-    public List<Network> fetch() {
+    public List<NetworkDTO> fetch() {
         try {
             return networksService.fetch();
         } catch (Exception e) {
@@ -33,14 +34,14 @@ public class NetworksController {
     @PostMapping
     @Operation(summary = "Crear red", description = "Registra una nueva red social")
     @ApiResponse(responseCode = "200", description = "Red creada exitosamente")
-    public void save(@RequestBody Network network, @AuthenticationPrincipal UserDetails userDetails) {
+    public Network save(@RequestBody Network network, @AuthenticationPrincipal UserDetails userDetails) {
         List<String> userRole = userDetails.getAuthorities().stream()
                 .map(auth -> auth.getAuthority())
                 .toList();
         if (!userRole.contains("admin"))
             throw new RuntimeException("Acceso denegado: solo administradores pueden crear redes sociales");
         try {
-            networksService.save(network);
+            return networksService.save(network);
         } catch (Exception e) {
             throw e;
         }
@@ -50,7 +51,7 @@ public class NetworksController {
     @Operation(summary = "Buscar red por ID", description = "Retorna una red social dado su ID")
     @ApiResponse(responseCode = "200", description = "Red encontrada")
     @ApiResponse(responseCode = "404", description = "Red no encontrada")
-    public Network getById(@PathVariable Integer id) {
+    public NetworkDTO getById(@PathVariable Integer id) {
         try {
             return networksService.findById(id);
         } catch (Exception e) {
@@ -83,7 +84,7 @@ public class NetworksController {
     @Operation(summary = "Buscar red por nombre", description = "Retorna una red social dado su nombre")
     @ApiResponse(responseCode = "200", description = "Red encontrada")
     @ApiResponse(responseCode = "404", description = "Red no encontrada")
-    public Network getByName(@PathVariable String name) {
+    public NetworkDTO getByName(@PathVariable String name) {
         try {
             return networksService.findByName(name);
         } catch (Exception e) {

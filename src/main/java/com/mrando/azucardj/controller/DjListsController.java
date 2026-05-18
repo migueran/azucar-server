@@ -2,6 +2,7 @@ package com.mrando.azucardj.controller;
 
 import java.util.List;
 
+import com.mrando.azucardj.DTO.DjListDTO;
 import com.mrando.azucardj.model.DjList;
 import com.mrando.azucardj.service.DjListsService;
 
@@ -23,7 +24,7 @@ public class DjListsController {
     @GetMapping
     @Operation(summary = "Listar DjLists", description = "Retorna todas las listas de reproducción DJ")
     @ApiResponse(responseCode = "200", description = "Lista obtenida exitosamente")
-    public List<DjList> fetch() {
+    public List<DjListDTO> fetch() {
         return djListsService.fetch();
     }
 
@@ -38,7 +39,7 @@ public class DjListsController {
     @Operation(summary = "Buscar DjList por ID", description = "Retorna una lista de reproducción dado su ID")
     @ApiResponse(responseCode = "200", description = "DjList encontrada")
     @ApiResponse(responseCode = "404", description = "DjList no encontrada")
-    public DjList getById(@PathVariable Integer id, Model model) {
+    public DjListDTO getById(@PathVariable Integer id, Model model) {
         model.addAttribute("id", id);
         return djListsService.findById(id);
     }
@@ -46,7 +47,7 @@ public class DjListsController {
     @GetMapping("/owner/{idOwner}")
     @Operation(summary = "Buscar DjLists por propietario", description = "Retorna listas de reproducción de un usuario dado su ID")
     @ApiResponse(responseCode = "200", description = "Listas del propietario obtenidas exitosamente")
-    public List<DjList> getByOwner(@PathVariable Integer idOwner, Model model) {
+    public List<DjListDTO> getByOwner(@PathVariable Integer idOwner, Model model) {
         model.addAttribute("idOwner", idOwner);
         return djListsService.findByOwner(idOwner);
     }

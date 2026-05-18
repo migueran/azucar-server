@@ -1,13 +1,14 @@
 package com.mrando.azucardj.service.Interfaces;
 
 import java.util.List;
+import com.mrando.azucardj.DTO.NetworkDTO;
 import com.mrando.azucardj.model.Network;
 
 public interface INetworksService {
-  List<Network> fetch();
-  void save(Network network);
-  Network findById(Integer idNetwork);
-  Network findByName(String name);
+  List<NetworkDTO> fetch();
+  Network save(Network network);
+  NetworkDTO findById(Integer idNetwork);
+  NetworkDTO findByName(String name);
   Network update(Integer idNetwork, Network network);
   void delete(Integer id);
 }

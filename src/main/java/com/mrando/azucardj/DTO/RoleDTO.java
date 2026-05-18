@@ -1,6 +1,7 @@
 package com.mrando.azucardj.DTO;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.mrando.azucardj.model.Role;
 
 enum RoleType {
     @JsonProperty("admin")
@@ -14,5 +15,9 @@ enum RoleType {
 public record RoleDTO(
   Integer id,
   RoleType name
-) {}
+) {
+  public RoleDTO(Role role) {
+    this(role.getId(), RoleType.valueOf(role.getRole().toUpperCase()));
+  }
+}
 

@@ -26,6 +26,18 @@ public class Network {
   )
   private List<Contact> contact;
 
+    public Network() {
+    }
+
+    public Network(Integer id, String name) {
+      this.id = id;
+      this.name = name;
+    }
+
+    public Network(String name) {
+      this.name = name;
+    }
+
   public Integer getId() {
     return id;
   }

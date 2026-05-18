@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.mrando.azucardj.DTO.RoleDTO;
 import com.mrando.azucardj.model.Role;
 import com.mrando.azucardj.repository.RolesRepository;
 import com.mrando.azucardj.service.Interfaces.IRolesService;
@@ -16,23 +17,26 @@ public class RolesService implements IRolesService {
   @Autowired
    private RolesRepository repoRoles;
 
-  @Override
-  public List<Role> fetch() {
-    return (List<Role>) repoRoles.findAll();
+  private RoleDTO toDto(Role role) {
+      return new RoleDTO(role);
   }
 
   @Override
-  public void save(Role role) {
-    repoRoles.save(role);
+  public List<RoleDTO> fetch() {
+    return ((List<Role>) repoRoles.findAll()).stream().map(
+      this::toDto
+    ).toList();
   }
 
   @Override
-  public Role findById(Integer idRole) {
+  public Role save(Role role) {
+    return repoRoles.save(role);
+  }
+
+  @Override
+  public RoleDTO findById(Integer idRole) {
         Optional<Role> roleOptional = repoRoles.findById(idRole);
-      if (roleOptional.isPresent()) {
-        return roleOptional.get();
-      }
-      return null;
+      return roleOptional.map(this::toDto).orElse(null);
   }
 
 @Override
@@ -51,11 +55,11 @@ public class RolesService implements IRolesService {
     repoRoles.deleteById(id);
   }
 
-  public Role findByRole(String name) {
+  public RoleDTO findByRole(String name) {
     List<Role> rolesList = (List<Role>) repoRoles.findAll();
     for (Role role : rolesList) {
         if (role.getRole().toString().equals(name.replace("-", " ").toUpperCase())) {
-            return role;
+            return toDto(role);
         }
     }
     return null;

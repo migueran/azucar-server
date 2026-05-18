@@ -45,9 +45,9 @@ public class Contact {
     return profile;
   }
 
-  public Contact update(Network newNetwork, String newUrl) {
-    if(newNetwork != null)
-      this.network = newNetwork;
+  public Contact update(Integer id, String name, String newUrl) {
+    if(id != null && name != null)
+      this.network = new Network(id, name);
     if(newUrl != null)
       this.url = newUrl;
     return this;

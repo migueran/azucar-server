@@ -5,7 +5,9 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.mrando.azucardj.DTO.UserProfileDTO;
 import com.mrando.azucardj.model.User;
 import com.mrando.azucardj.repository.UserRepository;
 import com.mrando.azucardj.service.Interfaces.IUsersService;
@@ -16,27 +18,48 @@ public class UsersService implements IUsersService {
     @Autowired
     private UserRepository userRepository;
 
-    public List<User> fetch() {
-        return userRepository.findAll();
+    private UserProfileDTO toDto(User user) {
+        return new UserProfileDTO(user);
     }
 
-    public User findById(Integer id) {
-        return userRepository.findById(id).orElse(null);
+    @Override
+    @Transactional
+    public List<UserProfileDTO> fetch() {
+        return userRepository.findAll().stream().map(this::toDto).toList();
+    }
+
+    @Override
+    @Transactional
+    public UserProfileDTO findById(Integer id) {
+        return userRepository.findById(id).map(this::toDto).orElse(null);
     }
 
     public User findByUsername(String username) {
         return userRepository.findByUsername(username).orElse(null);
     }
 
-    public List<User> fetchDisabled() {
-        return userRepository.findByStatus(0); // Assuming 0 = disabled
+    @Override
+    public UserProfileDTO findDTOByUsername(String username) {
+        return userRepository.findByUsername(username).map(
+            this::toDto
+        ).orElse(null);
     }
 
+    @Override
+    @Transactional
+    public List<UserProfileDTO> fetchDisabled() {
+        return userRepository.findByStatus(0).stream().map(
+            this::toDto
+        ).toList();
+    }
+
+    @Override
     public User save(User user) {
         user.setStatus(1); // Default to enabled
         return userRepository.save(user);
     }
 
+    @Override
     public User update(Integer id, User user) {
         Optional<User> existingUser = userRepository.findById(id);
         if (existingUser.isPresent()) {
@@ -49,10 +72,12 @@ public class UsersService implements IUsersService {
         return null;
     }
 
+    @Override
     public void delete(Integer id) {
         userRepository.deleteById(id);
     }
 
+    @Override
     public void disable(Integer id) {
         Optional<User> user = userRepository.findById(id);
         user.ifPresent(u -> {
@@ -61,6 +86,7 @@ public class UsersService implements IUsersService {
         });
     }
 
+    @Override
     public void enable(Integer id) {
         Optional<User> user = userRepository.findById(id);
         user.ifPresent(u -> {

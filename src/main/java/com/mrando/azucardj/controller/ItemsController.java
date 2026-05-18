@@ -2,6 +2,7 @@ package com.mrando.azucardj.controller;
 
 import java.util.List;
 
+import com.mrando.azucardj.DTO.ItemDTO;
 import com.mrando.azucardj.model.Item;
 import com.mrando.azucardj.service.ItemsService;
 
@@ -27,22 +28,22 @@ public class ItemsController {
     @GetMapping
     @Operation(summary = "Listar ítems", description = "Retorna todos los ítems registrados")
     @ApiResponse(responseCode = "200", description = "Lista de ítems obtenida exitosamente")
-    public List<Item> fetch() {
+    public List<ItemDTO> fetch() {
         return itemsService.fetch();
     }
 
     @PostMapping
     @Operation(summary = "Crear ítem", description = "Registra un nuevo ítem en una DjList")
     @ApiResponse(responseCode = "200", description = "Ítem creado exitosamente")
-    public void save(@RequestBody Item item) {
-        itemsService.save(item);
+    public Item save(@RequestBody Item item) {
+        return itemsService.save(item);
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Buscar ítem por ID", description = "Retorna un ítem dado su ID")
     @ApiResponse(responseCode = "200", description = "Ítem encontrado")
     @ApiResponse(responseCode = "404", description = "Ítem no encontrado")
-    public Item getById(@PathVariable Integer id, Model model) {
+    public ItemDTO getById(@PathVariable Integer id, Model model) {
         model.addAttribute("id", id);
         return itemsService.findById(id);
     }
@@ -50,7 +51,7 @@ public class ItemsController {
     @GetMapping("/owner/{idOwner}")
     @Operation(summary = "Buscar ítems por propietario", description = "Retorna ítems de un usuario dado su ID")
     @ApiResponse(responseCode = "200", description = "Ítems del propietario obtenidos exitosamente")
-    public List<Item> getByOwner(@RequestParam Integer idOwner, Model model) {
+    public List<ItemDTO> getByOwner(@RequestParam Integer idOwner, Model model) {
         model.addAttribute("idOwner", idOwner);
         return itemsService.findByOwner(idOwner);
     }
@@ -58,7 +59,7 @@ public class ItemsController {
     @GetMapping("/theme/{idTheme}")
     @Operation(summary = "Buscar ítems por tema", description = "Retorna ítems asociados a un tema dado su ID")
     @ApiResponse(responseCode = "200", description = "Ítems del tema obtenidos exitosamente")
-    public List<Item> getByTheme(@RequestParam Integer idTheme, Model model) {
+    public List<ItemDTO> getByTheme(@RequestParam Integer idTheme, Model model) {
         model.addAttribute("idTheme", idTheme);
         return itemsService.findByTheme(idTheme);
     }

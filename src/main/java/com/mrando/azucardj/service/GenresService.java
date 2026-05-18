@@ -3,6 +3,7 @@ package com.mrando.azucardj.service;
 import java.util.List;
 import java.util.Optional;
 
+import com.mrando.azucardj.DTO.GenreDTO;
 import com.mrando.azucardj.model.Genre;
 import com.mrando.azucardj.repository.GenresRepository;
 import com.mrando.azucardj.service.Interfaces.IGenresService;
@@ -16,23 +17,26 @@ public class GenresService implements IGenresService {
     @Autowired
 	private GenresRepository repoGenres;
 
-    @Override
-    public List<Genre> fetch() {
-        return (List<Genre>) repoGenres.findAll();
+    private GenreDTO toDto(Genre genre) {
+        return new GenreDTO(genre);
     }
 
     @Override
-    public void save(Genre genre) {
-        repoGenres.save(genre);
+    public List<GenreDTO> fetch() {
+        return ((List<Genre>) repoGenres.findAll()).stream().map(
+            this::toDto
+        ).toList();
     }
 
     @Override
-    public Genre findById(Integer idGenre) {
+    public Genre save(Genre genre) {
+        return repoGenres.save(genre);
+    }
+
+    @Override
+    public GenreDTO findById(Integer idGenre) {
         Optional<Genre> genreOptional = repoGenres.findById(idGenre);
-        if (genreOptional.isPresent()) {
-            return genreOptional.get();
-        }
-        return null;
+        return genreOptional.map(this::toDto).orElse(null);
     }
 
     @Override
@@ -52,11 +56,11 @@ public class GenresService implements IGenresService {
     }
 
     @Override
-    public Genre findByName(String name) {
+    public GenreDTO findByName(String name) {
         List<Genre> genresList = (List<Genre>) repoGenres.findAll();
         for (Genre genre : genresList) {
             if (genre.getName().toLowerCase().equals(name.replace("-", " ").toLowerCase())) {
-                return genre;
+                return toDto(genre);
             }
         }
         return null;

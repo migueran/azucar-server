@@ -2,13 +2,16 @@ package com.mrando.azucardj.service.Interfaces;
 
 import java.util.List;
 
+import com.mrando.azucardj.DTO.UserProfileDTO;
 import com.mrando.azucardj.model.User;
 
 public interface IUsersService {
-    public List<User> fetch();
+    public List<UserProfileDTO> fetch();
     public User save(User user);
-    public User findById(Integer id);
-    public List<User> fetchDisabled();
+    public UserProfileDTO findById(Integer id);
+    public User findByUsername(String username);
+    public UserProfileDTO findDTOByUsername(String username);
+    public List<UserProfileDTO> fetchDisabled();
     public User update(Integer id, User user);
     public void delete(Integer id);
     public void disable(Integer id);

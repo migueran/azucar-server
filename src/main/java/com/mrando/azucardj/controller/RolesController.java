@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.mrando.azucardj.DTO.RoleDTO;
 import com.mrando.azucardj.model.Role;
 import com.mrando.azucardj.service.RolesService;
 
@@ -31,7 +32,7 @@ public class RolesController {
     @GetMapping
     @Operation(summary = "Listar roles", description = "Retorna todos los roles de usuario registrados")
     @ApiResponse(responseCode = "200", description = "Lista de roles obtenida exitosamente")
-    public List<Role> fetch() {
+    public List<RoleDTO> fetch() {
         try {
             return rolesService.fetch();
         } catch (Exception e) {
@@ -42,9 +43,9 @@ public class RolesController {
     @PostMapping
     @Operation(summary = "Crear rol", description = "Registra un nuevo rol de usuario")
     @ApiResponse(responseCode = "200", description = "Rol creado exitosamente")
-    public void save(@RequestBody Role role) {
+    public Role save(@RequestBody Role role) {
         try {
-            rolesService.save(role);
+            return rolesService.save(role);
         } catch (Exception e) {
             throw e;
         }
@@ -54,7 +55,7 @@ public class RolesController {
     @Operation(summary = "Buscar rol por ID", description = "Retorna un rol de usuario dado su ID")
     @ApiResponse(responseCode = "200", description = "Rol encontrado")
     @ApiResponse(responseCode = "404", description = "Rol no encontrado")
-    public Role getById(@PathVariable Integer id, Model model) {
+    public RoleDTO getById(@PathVariable Integer id, Model model) {
         try {
             model.addAttribute("id", id);
             return rolesService.findById(id);
@@ -79,7 +80,7 @@ public class RolesController {
     @Operation(summary = "Buscar rol por nombre", description = "Retorna un rol de usuario dado su nombre")
     @ApiResponse(responseCode = "200", description = "Rol encontrado")
     @ApiResponse(responseCode = "404", description = "Rol no encontrado")
-    public Role getByName(@PathVariable String name, Model model) {
+    public RoleDTO getByName(@PathVariable String name, Model model) {
         try {
             model.addAttribute("role", name);
             return rolesService.findByRole(name);

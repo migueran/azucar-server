@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import com.mrando.azucardj.DTO.UserProfileDTO;
 import com.mrando.azucardj.model.User;
 import com.mrando.azucardj.service.UsersService;
 
@@ -21,7 +22,7 @@ public class UserController {
     @GetMapping
     @Operation(summary = "Listar usuarios", description = "Retorna todos los usuarios registrados")
     @ApiResponse(responseCode = "200", description = "Lista de usuarios obtenida exitosamente")
-    public List<User> fetch() {
+    public List<UserProfileDTO> fetch() {
         return usersService.fetch();
     }
 
@@ -29,7 +30,7 @@ public class UserController {
     @Operation(summary = "Buscar usuario por ID", description = "Retorna un usuario dado su ID")
     @ApiResponse(responseCode = "200", description = "Usuario encontrado")
     @ApiResponse(responseCode = "404", description = "Usuario no encontrado")
-    public User findById(@PathVariable Integer id) {
+    public UserProfileDTO findById(@PathVariable Integer id) {
         return usersService.findById(id);
     }
 
@@ -43,7 +44,7 @@ public class UserController {
     @GetMapping("/disabled")
     @Operation(summary = "Listar usuarios deshabilitados", description = "Retorna todos los usuarios con status deshabilitado")
     @ApiResponse(responseCode = "200", description = "Lista de usuarios deshabilitados obtenida exitosamente")
-    public List<User> fetchDisabled() {
+    public List<UserProfileDTO> fetchDisabled() {
         return usersService.fetchDisabled();
     }
 

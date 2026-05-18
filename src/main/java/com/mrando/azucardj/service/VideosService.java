@@ -17,18 +17,21 @@ public class VideosService implements IVideosService {
     private VideosRepository videoRepository;
 
     @Override
-    public List<Video> fetch() {
-        return videoRepository.findAll();
+    public List<VideoDTO> fetch() {
+        return videoRepository.findAll().stream().map(VideoDTO::new).toList();
     }
 
     @Override
-    public Video findById(Integer idVideo) {
-        return videoRepository.findById(idVideo).orElse(null);
+    public VideoDTO findById(Integer idVideo) {
+        return videoRepository.findById(idVideo).map(
+            VideoDTO::new
+        ).orElse(null);
     }
 
     @Override
-    public Video findByName(String name) {
-        return videoRepository.findByName(name);
+    public VideoDTO findByName(String name) {
+        Video video = videoRepository.findByName(name);
+        return video != null ? new VideoDTO(video) : null;
     }
 
     @Override
