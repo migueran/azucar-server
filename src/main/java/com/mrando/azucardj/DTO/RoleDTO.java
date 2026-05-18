@@ -17,7 +17,10 @@ public record RoleDTO(
   RoleType name
 ) {
   public RoleDTO(Role role) {
-    this(role.getId(), RoleType.valueOf(role.getRole().toUpperCase()));
+    this(
+      role.getId(),
+      RoleType.valueOf(role.getRole().toString().toUpperCase())  //mrando enum?
+    );
   }
 }
 

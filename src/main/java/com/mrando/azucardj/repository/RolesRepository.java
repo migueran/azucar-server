@@ -9,3 +9,4 @@ import com.mrando.azucardj.model.Role;
 public interface RolesRepository extends JpaRepository<Role, Integer> {
 
 }
+

@@ -3,11 +3,10 @@ package com.mrando.azucardj.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.mrando.azucardj.DTO.RoleDTO;
-import com.mrando.azucardj.model.Role;
+import com.mrando.azucardj.DTO.RoleRequest;
 import com.mrando.azucardj.service.RolesService;
 
 import org.springframework.web.bind.annotation.PostMapping;
@@ -43,9 +42,9 @@ public class RolesController {
     @PostMapping
     @Operation(summary = "Crear rol", description = "Registra un nuevo rol de usuario")
     @ApiResponse(responseCode = "200", description = "Rol creado exitosamente")
-    public Role save(@RequestBody Role role) {
+    public RoleDTO save(@RequestBody RoleRequest roleRequest) {
         try {
-            return rolesService.save(role);
+            return rolesService.save(roleRequest);
         } catch (Exception e) {
             throw e;
         }
@@ -55,9 +54,8 @@ public class RolesController {
     @Operation(summary = "Buscar rol por ID", description = "Retorna un rol de usuario dado su ID")
     @ApiResponse(responseCode = "200", description = "Rol encontrado")
     @ApiResponse(responseCode = "404", description = "Rol no encontrado")
-    public RoleDTO getById(@PathVariable Integer id, Model model) {
+    public RoleDTO getById(@PathVariable Integer id) {
         try {
-            model.addAttribute("id", id);
             return rolesService.findById(id);
         } catch (Exception e) {
             throw e;
@@ -68,9 +66,9 @@ public class RolesController {
     @Operation(summary = "Actualizar rol", description = "Actualiza un rol de usuario dado su ID")
     @ApiResponse(responseCode = "200", description = "Rol actualizado exitosamente")
     @ApiResponse(responseCode = "404", description = "Rol no encontrado")
-    public Role update(@PathVariable Integer id, @RequestBody Role role) {
+    public RoleDTO update(@PathVariable Integer id, @RequestBody RoleRequest roleRequest) {
         try {
-            return rolesService.update(id, role);
+            return rolesService.update(id, roleRequest);
         } catch (Exception e) {
             throw e;
         }
@@ -80,9 +78,8 @@ public class RolesController {
     @Operation(summary = "Buscar rol por nombre", description = "Retorna un rol de usuario dado su nombre")
     @ApiResponse(responseCode = "200", description = "Rol encontrado")
     @ApiResponse(responseCode = "404", description = "Rol no encontrado")
-    public RoleDTO getByName(@PathVariable String name, Model model) {
+    public RoleDTO getByName(@PathVariable String name) {
         try {
-            model.addAttribute("role", name);
             return rolesService.findByRole(name);
         } catch (Exception e) {
             throw e;

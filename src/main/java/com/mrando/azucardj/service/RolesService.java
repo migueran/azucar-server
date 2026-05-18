@@ -2,11 +2,10 @@ package com.mrando.azucardj.service;
 
 import java.util.List;
 import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import com.mrando.azucardj.DTO.RoleDTO;
+import com.mrando.azucardj.DTO.RoleRequest;
 import com.mrando.azucardj.model.Role;
 import com.mrando.azucardj.repository.RolesRepository;
 import com.mrando.azucardj.service.Interfaces.IRolesService;
@@ -29,8 +28,10 @@ public class RolesService implements IRolesService {
   }
 
   @Override
-  public Role save(Role role) {
-    return repoRoles.save(role);
+  public RoleDTO save(RoleRequest roleRequest) {
+    Role role = new Role();
+    role.setRole(roleRequest.name());
+    return toDto(repoRoles.save(role));
   }
 
   @Override
@@ -39,16 +40,16 @@ public class RolesService implements IRolesService {
       return roleOptional.map(this::toDto).orElse(null);
   }
 
-@Override
-   public Role update(Integer idRole, Role role) {
+  @Override
+  public RoleDTO update(Integer idRole, RoleRequest roleRequest) {
     Optional<Role> roleOptional = repoRoles.findById(idRole);
     if (roleOptional.isPresent()) {
         Role existingRole = roleOptional.get();
-        existingRole.setRole(role.getRole()); //mrando
-        return repoRoles.save(existingRole);
+        existingRole.setRole(roleRequest.name());
+        return toDto(repoRoles.save(existingRole));
     }
     return null;
-   }
+  }
 
   @Override
   public void delete(Integer id) {

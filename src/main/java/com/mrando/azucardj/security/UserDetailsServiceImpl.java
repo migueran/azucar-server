@@ -27,7 +27,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         User user = userRepository.findByUsername(username)
             .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + username));
 
-        List<GrantedAuthority> authorities = user.getRole().stream()
+            List<GrantedAuthority> authorities = user.getRole().stream()
             .map(role -> new SimpleGrantedAuthority(role.getRole()))
             .collect(Collectors.toList());
 
