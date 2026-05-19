@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.mrando.azucardj.DTO.ContactDTO;
+import com.mrando.azucardj.DTO.ContactRequest;
 import com.mrando.azucardj.DTO.NetworkDTO;
 import com.mrando.azucardj.DTO.UserProfileDTO;
 import com.mrando.azucardj.model.Contact;
@@ -16,7 +17,7 @@ import com.mrando.azucardj.service.Interfaces.IContactsService;
 public class ContactsService implements IContactsService {
 
     @Autowired
-    private ContactsRepository repoContacts;
+    private ContactsRepository contactsRepository;
 
     @Autowired
     private NetworksService networkService;
@@ -30,52 +31,48 @@ public class ContactsService implements IContactsService {
 
     @Override
     public List<ContactDTO> fetch() {
-        return ((List<Contact>) repoContacts.findAll()).stream().map(
+        return ((List<Contact>) contactsRepository.findAll()).stream().map(
             this::toDto
         ).toList();
     }
 
     @Override
     public List<ContactDTO> findByUserId(String userId) {
-        return repoContacts.findByUserId(userId).stream().map(
+        return contactsRepository.findByUserId(userId).stream().map(
             this::toDto
         ).toList();
     }
 
     @Override
     public ContactDTO findById(Integer id) {
-        return repoContacts.findById(id).map(
+        return contactsRepository.findById(id).map(
             this::toDto
         ).orElse(null);
     }
 
-    // /** Non-interface helper for operations that need the Contact entity (e.g. delete ownership check). */
-    // public Contact findById(Integer id) {
-    //     return repoContacts.findById(id).orElse(null);
-    // } //mrando
-
     @Override
-    public Contact save(Contact contact, String username) {
-        if (contact.getProfile() == null) {
-            Profile profile = userService.findByUsername(username).getProfile();
-            if (profile == null) {
-                throw new RuntimeException("El usuario no tiene un perfil asociado");
-            }
-            contact.setProfile(profile);
+    public ContactDTO save(ContactRequest contactRequest, String username) {
+        Profile profile = userService.findByUsername(username).getProfile();
+        if (profile == null) {
+            throw new RuntimeException("El usuario no tiene un perfil asociado");
         }
-
-        return repoContacts.save(contact);
+        NetworkDTO network = networkService.findById(contactRequest.networkId());
+        Contact contact = new Contact();
+        contact.update(network.id(), network.name(), contactRequest.url());
+        contact.setProfile(profile);
+        return toDto(contactsRepository.save(contact));
     }
 
     @Override
-    public Contact update(Integer idContact, Contact contact, String username) {
-        Contact existingContact = repoContacts.findByUserIdAndUsername(
+    public ContactDTO update(Integer idContact, ContactRequest contactRequest, String username) {
+        Contact existingContact = contactsRepository.findByUserIdAndUsername(
             idContact, username
         ).orElse(null);
         if (existingContact != null) {
-            NetworkDTO newNetwork = networkService.findById(contact.getNetwork().getId());
-            existingContact.update( newNetwork.id(), newNetwork.name(), contact.getUrl()); //mrando
-            return repoContacts.save(existingContact);
+            NetworkDTO newNetwork = networkService.findById(contactRequest.networkId());
+            existingContact.update(newNetwork.id(), newNetwork.name(), contactRequest.url());
+            Contact result = contactsRepository.save(existingContact);
+            return toDto(result);
         } else {
             throw new RuntimeException("El contacto no pertenece al usuario actual o no existe");
         }
@@ -83,8 +80,8 @@ public class ContactsService implements IContactsService {
 
     @Override
     public void delete(Integer id, UserProfileDTO userProfile) {
-        Contact existingContact = repoContacts.findById(id).orElse(null);
-        Contact existingContactToUser = repoContacts.findByUserIdAndUsername(
+        Contact existingContact = contactsRepository.findById(id).orElse(null);
+        Contact existingContactToUser = contactsRepository.findByUserIdAndUsername(
             userProfile.id(), userProfile.username() //mrando esto deberia ser una List
         ).orElse(null);
         if (
@@ -92,7 +89,7 @@ public class ContactsService implements IContactsService {
             existingContactToUser != null &&
             existingContactToUser.getId().equals(existingContact.getId())
         ) {
-            repoContacts.deleteById(id);
+            contactsRepository.deleteById(id);
         } else {
             throw new RuntimeException("El contacto no pertenece al usuario actual o no existe");
         }

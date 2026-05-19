@@ -9,11 +9,10 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import com.mrando.azucardj.DTO.ContactDTO;
+import com.mrando.azucardj.DTO.ContactRequest;
 import com.mrando.azucardj.DTO.UserProfileDTO;
 import com.mrando.azucardj.service.ContactsService;
 import com.mrando.azucardj.service.UsersService;
-//import com.mrando.azucardj.auth.AuthService;
-import com.mrando.azucardj.model.Contact;
 
 @RestController
 @RequestMapping("/contacts")
@@ -46,10 +45,13 @@ public class ContactsController {
     @PostMapping
     @Operation(summary = "Crear contacto", description = "Registra un nuevo contacto de perfil")
     @ApiResponse(responseCode = "200", description = "Contacto creado exitosamente")
-    public void save(@RequestBody Contact contact, @AuthenticationPrincipal UserDetails userDetails) {
+    public ContactDTO save(
+        @RequestBody ContactRequest contactRequest,
+        @AuthenticationPrincipal UserDetails userDetails
+    ) {
         String username = userDetails.getUsername();
         try {
-            contactsService.save(contact, username);
+            return contactsService.save(contactRequest, username);
         } catch (Exception e) {
             throw new RuntimeException("Error al crear el contacto", e);
         }
@@ -59,14 +61,14 @@ public class ContactsController {
     @Operation(summary = "Actualizar contacto", description = "Actualiza un contacto dado su ID")
     @ApiResponse(responseCode = "200", description = "Contacto actualizado exitosamente")
     @ApiResponse(responseCode = "404", description = "Contacto no encontrado")
-    public Contact update(
+    public ContactDTO update(
         @PathVariable Integer id,
-        @RequestBody Contact contact,
+        @RequestBody ContactRequest contactRequest,
         @AuthenticationPrincipal UserDetails userDetails
     ) {
         String username = userDetails.getUsername();
         try {
-            return contactsService.update(id, contact, username);
+            return contactsService.update(id, contactRequest, username);
         } catch (Exception e) {
             throw new RuntimeException("Error al actualizar el contacto", e);
         }
@@ -89,12 +91,8 @@ public class ContactsController {
     @ApiResponse(responseCode = "200", description = "Contacto eliminado exitosamente")
     @ApiResponse(responseCode = "404", description = "Contacto no encontrado")
     public void delete(@PathVariable Integer id, @AuthenticationPrincipal UserDetails userDetails) {
-        // ContactDTO exisContact = contactsService.findById(id);
         String username = userDetails.getUsername();
-        // Profile profile = user.getProfile();
         UserProfileDTO userProfile = usersService.findDTOByUsername(username); //mrando
-        // if (exisContact.getProfile().getId() != profile.getId()) //mrando
-        //     throw new RuntimeException("El contacto no pertenece al usuario actual");
         try {
             contactsService.delete(id, userProfile); //mrando
         } catch (Exception e) {

@@ -1,7 +1,7 @@
 package com.mrando.azucardj.auth;
 
+import com.mrando.azucardj.DTO.ContactRequest;
 import com.mrando.azucardj.model.Contact;
-// import com.mrando.azucardj.model.Network;
 import com.mrando.azucardj.model.Profile;
 import com.mrando.azucardj.model.Role;
 import com.mrando.azucardj.model.User;
@@ -84,11 +84,14 @@ public class AuthController {
             });
             profilesService.save(profile);
             contactList.forEach(contact -> {
-                contact.setProfile(profile);
-                contactsService.save(contact, user.getUsername());
+                contactsService.save(
+                    new ContactRequest(
+                        contact.getNetwork().getId(), contact.getUrl()
+                    ),
+                    user.getUsername()
+                );
             });
             User created = authService.register(user);
-            System.err.println("created: " + created);
             return ResponseEntity.status(HttpStatus.CREATED).body(created);
         } catch (ResponseStatusException e) {
             throw e;
