@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.mrando.azucardj.DTO.UserProfileDTO;
+import com.mrando.azucardj.DTO.UserRequest;
 import com.mrando.azucardj.model.User;
 import com.mrando.azucardj.repository.UserRepository;
 import com.mrando.azucardj.service.Interfaces.IUsersService;
@@ -60,14 +61,14 @@ public class UsersService implements IUsersService {
     }
 
     @Override
-    public User update(Integer id, User user) {
+    public UserProfileDTO update(Integer id, UserRequest userRequest) {
         Optional<User> existingUser = userRepository.findById(id);
         if (existingUser.isPresent()) {
             User updatedUser = existingUser.get();
-            updatedUser.setUsername(user.getUsername());
-            updatedUser.setPassword(user.getPassword());
-            updatedUser.setStatus(user.getStatus());
-            return userRepository.save(updatedUser);
+            updatedUser.setUsername(userRequest.username());
+            updatedUser.setPassword(userRequest.password());
+            User result = userRepository.save(updatedUser);
+            return toDto(result);
         }
         return null;
     }

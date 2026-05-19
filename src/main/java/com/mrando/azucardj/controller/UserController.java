@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import com.mrando.azucardj.DTO.UserProfileDTO;
-import com.mrando.azucardj.model.User;
+import com.mrando.azucardj.DTO.UserRequest;
 import com.mrando.azucardj.service.UsersService;
 
 @RestController
@@ -48,19 +48,12 @@ public class UserController {
         return usersService.fetchDisabled();
     }
 
-    // @PostMapping
-    // @Operation(summary = "Crear usuario", description = "Registra un nuevo usuario")
-    // @ApiResponse(responseCode = "200", description = "Usuario creado exitosamente")
-    // public User create(@RequestBody User user) {
-    //     return usersService.save(user);
-    // }
-
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar usuario", description = "Actualiza los datos de un usuario dado su ID")
     @ApiResponse(responseCode = "200", description = "Usuario actualizado exitosamente")
     @ApiResponse(responseCode = "404", description = "Usuario no encontrado")
-    public User update(@PathVariable Integer id, @RequestBody User user) {
-        return usersService.update(id, user);
+    public UserProfileDTO update(@PathVariable Integer id, @RequestBody UserRequest userRequest) {
+        return usersService.update(id, userRequest);
     }
 
     @DeleteMapping("/{id}")
