@@ -55,12 +55,6 @@ public class UsersService implements IUsersService {
     }
 
     @Override
-    public User save(User user) {
-        user.setStatus(1); // Default to enabled
-        return userRepository.save(user);
-    }
-
-    @Override
     public UserProfileDTO update(Integer id, UserRequest userRequest) {
         Optional<User> existingUser = userRepository.findById(id);
         if (existingUser.isPresent()) {
