@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.mrando.azucardj.DTO.GenreDTO;
+import com.mrando.azucardj.DTO.GenreRequest;
 import com.mrando.azucardj.model.Genre;
 import com.mrando.azucardj.repository.GenresRepository;
 import com.mrando.azucardj.service.Interfaces.IGenresService;
@@ -29,8 +30,11 @@ public class GenresService implements IGenresService {
     }
 
     @Override
-    public Genre save(Genre genre) {
-        return repoGenres.save(genre);
+    public GenreDTO save(GenreRequest genreRequest) {
+        Genre genre = new Genre();
+        genre.setName(genreRequest.name());
+        Genre result = repoGenres.save(genre);
+        return toDto(result);
     }
 
     @Override
@@ -40,12 +44,13 @@ public class GenresService implements IGenresService {
     }
 
     @Override
-    public Genre update(Integer idGene, Genre genre) {
+    public GenreDTO update(Integer idGene, GenreRequest genreRequest) {
         Optional<Genre> genreOptional = repoGenres.findById(idGene);
         if (genreOptional.isPresent()) {
             Genre existingGenre = genreOptional.get();
-            existingGenre.setName(genre.getName());
-            return repoGenres.save(existingGenre);
+            existingGenre.setName(genreRequest.name());
+            Genre result = repoGenres.save(existingGenre);
+            return toDto(result);
         }
         return null;
     }

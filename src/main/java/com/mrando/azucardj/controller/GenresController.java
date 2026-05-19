@@ -2,7 +2,7 @@ package com.mrando.azucardj.controller;
 
 import java.util.List;
 import com.mrando.azucardj.DTO.GenreDTO;
-import com.mrando.azucardj.model.Genre;
+import com.mrando.azucardj.DTO.GenreRequest;
 import com.mrando.azucardj.service.GenresService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -31,8 +31,8 @@ public class GenresController {
     @PostMapping
     @Operation(summary = "Crear género", description = "Registra un nuevo género musical")
     @ApiResponse(responseCode = "200", description = "Género creado exitosamente")
-    public Genre save(
-        @RequestBody Genre genre,
+    public GenreDTO save(
+        @RequestBody GenreRequest genreRequest,
         @AuthenticationPrincipal UserDetails userDetails
     ) {
         List<String> userRole = userDetails.getAuthorities().stream()
@@ -40,7 +40,7 @@ public class GenresController {
                 .toList();
         if ( !userRole.contains("admin"))
             throw new RuntimeException("Acceso denegado: solo administradores pueden crear géneros musicales");
-        return genresService.save(genre);
+        return genresService.save(genreRequest);
     }
 
     @GetMapping("/{idGenre}")
@@ -63,9 +63,9 @@ public class GenresController {
     @Operation(summary = "Actualizar género", description = "Actualiza un género dado su ID")
     @ApiResponse(responseCode = "200", description = "Género actualizado exitosamente")
     @ApiResponse(responseCode = "404", description = "Género no encontrado")
-    public Genre update(
+    public GenreDTO update(
         @PathVariable Integer id,
-        @RequestBody Genre genre,
+        @RequestBody GenreRequest genreRequest,
         @AuthenticationPrincipal UserDetails userDetails
     ) {
         List<String> userRole = userDetails.getAuthorities().stream()
@@ -73,7 +73,7 @@ public class GenresController {
                 .toList();
         if (!userRole.contains("admin"))
             throw new RuntimeException("Acceso denegado: solo administradores pueden modificar géneros musicales");
-        return genresService.update(id, genre);
+        return genresService.update(id, genreRequest);
     }
 
     @DeleteMapping("/{idGenre}")
