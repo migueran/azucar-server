@@ -2,7 +2,7 @@ package com.mrando.azucardj.controller;
 
 import java.util.List;
 import com.mrando.azucardj.DTO.NetworkDTO;
-import com.mrando.azucardj.model.Network;
+import com.mrando.azucardj.DTO.NetworkRequest;
 import com.mrando.azucardj.service.NetworksService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -34,14 +34,14 @@ public class NetworksController {
     @PostMapping
     @Operation(summary = "Crear red", description = "Registra una nueva red social")
     @ApiResponse(responseCode = "200", description = "Red creada exitosamente")
-    public Network save(@RequestBody Network network, @AuthenticationPrincipal UserDetails userDetails) {
+    public NetworkDTO save(@RequestBody NetworkRequest networkRequest, @AuthenticationPrincipal UserDetails userDetails) {
         List<String> userRole = userDetails.getAuthorities().stream()
                 .map(auth -> auth.getAuthority())
                 .toList();
         if (!userRole.contains("admin"))
             throw new RuntimeException("Acceso denegado: solo administradores pueden crear redes sociales");
         try {
-            return networksService.save(network);
+            return networksService.save(networkRequest);
         } catch (Exception e) {
             throw e;
         }
@@ -63,9 +63,9 @@ public class NetworksController {
     @Operation(summary = "Actualizar red", description = "Actualiza una red social dado su ID")
     @ApiResponse(responseCode = "200", description = "Red actualizada exitosamente")
     @ApiResponse(responseCode = "404", description = "Red no encontrada")
-    public Network update(
+    public NetworkDTO update(
         @PathVariable Integer id,
-        @RequestBody Network network,
+        @RequestBody NetworkRequest networkRequest,
         @AuthenticationPrincipal UserDetails userDetails
     ) {
         List<String> userRole = userDetails.getAuthorities().stream()
@@ -74,7 +74,7 @@ public class NetworksController {
         if (!userRole.contains("admin"))
             throw new RuntimeException("Acceso denegado: solo administradores pueden modificar redes sociales");
         try {
-            return networksService.update(id, network);
+            return networksService.update(id, networkRequest);
         } catch (Exception e) {
             throw e;
         }
