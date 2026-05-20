@@ -80,6 +80,12 @@ public class DjList {
     this.items = items;
   }
 
+  public DjList orElse(Object object) {
+    System.err.println("Error" + object.toString());
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'orElse'");
+  }
+
   public String toString() {
     return "DjList{" +
       "id=" + id +

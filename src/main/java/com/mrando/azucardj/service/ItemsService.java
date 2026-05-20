@@ -37,11 +37,15 @@ public class ItemsService implements IItemsService {
 
     @Override
     public ItemDTO save(ItemRequest itemRequest) {
-        Theme theme = themesRepository.getReferenceById(itemRequest.themeId());
-        DjList djList = djListRepository.getReferenceById(itemRequest.djListId());
+        Theme theme = themesRepository.findById(itemRequest.themeId()).orElse(null);
+        System.err.println("Theme ID: " + theme.toString());
+        System.err.println("DjList ID: " + itemRequest.djListId());
+        DjList djList = djListRepository.findById(itemRequest.djListId()).orElse(null);
         Item item = new Item();
-        item.setIdTheme(theme);
-        item.setDjLists(djList);
+        if (theme != null)
+            item.setIdTheme(theme);
+        if (djList != null)
+            item.setDjLists(djList);
         item.setInitTime(itemRequest.initTime());
         item.setEndTime(itemRequest.endTime());
         Item result = itemsRepository.save(item);

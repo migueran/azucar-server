@@ -3,7 +3,7 @@ package com.mrando.azucardj.controller;
 import java.util.List;
 
 import com.mrando.azucardj.DTO.DjListDTO;
-import com.mrando.azucardj.model.DjList;
+import com.mrando.azucardj.DTO.DjListRequest;
 import com.mrando.azucardj.service.DjListsService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -31,8 +31,8 @@ public class DjListsController {
     @PostMapping
     @Operation(summary = "Crear DjList", description = "Registra una nueva lista de reproducción DJ")
     @ApiResponse(responseCode = "200", description = "DjList creada exitosamente")
-    public void save(@RequestBody DjList djList) {
-        djListsService.save(djList);
+    public void save(@RequestBody DjListRequest djListRequest) {
+        djListsService.save(djListRequest);
     }
 
     @GetMapping("/{id}")

@@ -1,9 +1,12 @@
 package com.mrando.azucardj.service;
 
 import com.mrando.azucardj.DTO.DjListDTO;
+import com.mrando.azucardj.DTO.DjListRequest;
 import com.mrando.azucardj.repository.DjListRepository;
+import com.mrando.azucardj.repository.UserRepository;
 import java.util.List;
 import com.mrando.azucardj.model.DjList;
+import com.mrando.azucardj.model.User;
 import com.mrando.azucardj.service.Interfaces.IDjListsService;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +19,9 @@ public class DjListsService implements IDjListsService {
     @Autowired
     private DjListRepository djListRepository;
 
+    @Autowired
+    private UserRepository userRepository;
+
     private DjListDTO toDto(DjList djList) {
         return new DjListDTO(djList);
     }
@@ -27,8 +33,14 @@ public class DjListsService implements IDjListsService {
     }
 
     @Override
-    public DjList save(DjList djList) {
-        return djListRepository.save(djList);
+    public void save(DjListRequest djListRequest) {
+        DjList djList = new DjList();
+        djList.setName(djListRequest.name());
+        if (djListRequest.ownerId() != null) {
+            User owner = userRepository.getReferenceById(djListRequest.ownerId());
+            djList.setidOwner(List.of(owner));
+        }
+        djListRepository.save(djList);
     }
 
     @Override
