@@ -76,6 +76,14 @@ public class Item {
     this.theme = idTheme;
   }
 
+  public DjList getDjLists() {
+    return djLists;
+  }
+
+  public void setDjLists(DjList djLists) {
+    this.djLists = djLists;
+  }
+
   public String toString() {
     return "Item{" +
       "id=" + id +

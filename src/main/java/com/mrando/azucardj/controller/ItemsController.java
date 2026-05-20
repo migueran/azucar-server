@@ -3,7 +3,7 @@ package com.mrando.azucardj.controller;
 import java.util.List;
 
 import com.mrando.azucardj.DTO.ItemDTO;
-import com.mrando.azucardj.model.Item;
+import com.mrando.azucardj.DTO.ItemRequest;
 import com.mrando.azucardj.service.ItemsService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -35,32 +35,29 @@ public class ItemsController {
     @PostMapping
     @Operation(summary = "Crear ítem", description = "Registra un nuevo ítem en una DjList")
     @ApiResponse(responseCode = "200", description = "Ítem creado exitosamente")
-    public Item save(@RequestBody Item item) {
-        return itemsService.save(item);
+    public ItemDTO save(@RequestBody ItemRequest itemRequest) {
+        return itemsService.save(itemRequest);
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Buscar ítem por ID", description = "Retorna un ítem dado su ID")
     @ApiResponse(responseCode = "200", description = "Ítem encontrado")
     @ApiResponse(responseCode = "404", description = "Ítem no encontrado")
-    public ItemDTO getById(@PathVariable Integer id, Model model) {
-        model.addAttribute("id", id);
+    public ItemDTO getById(@PathVariable Integer id) {
         return itemsService.findById(id);
     }
 
     @GetMapping("/owner/{idOwner}")
     @Operation(summary = "Buscar ítems por propietario", description = "Retorna ítems de un usuario dado su ID")
     @ApiResponse(responseCode = "200", description = "Ítems del propietario obtenidos exitosamente")
-    public List<ItemDTO> getByOwner(@RequestParam Integer idOwner, Model model) {
-        model.addAttribute("idOwner", idOwner);
+    public List<ItemDTO> getByOwner(@RequestParam Integer idOwner) {
         return itemsService.findByOwner(idOwner);
     }
 
     @GetMapping("/theme/{idTheme}")
     @Operation(summary = "Buscar ítems por tema", description = "Retorna ítems asociados a un tema dado su ID")
     @ApiResponse(responseCode = "200", description = "Ítems del tema obtenidos exitosamente")
-    public List<ItemDTO> getByTheme(@RequestParam Integer idTheme, Model model) {
-        model.addAttribute("idTheme", idTheme);
+    public List<ItemDTO> getByTheme(@RequestParam Integer idTheme) {
         return itemsService.findByTheme(idTheme);
     }
 

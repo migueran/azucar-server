@@ -1,9 +1,14 @@
 package com.mrando.azucardj.service;
 
 import com.mrando.azucardj.DTO.ItemDTO;
+import com.mrando.azucardj.DTO.ItemRequest;
+import com.mrando.azucardj.repository.DjListRepository;
 import com.mrando.azucardj.repository.ItemsRepository;
+import com.mrando.azucardj.repository.ThemesRepository;
 import java.util.List;
+import com.mrando.azucardj.model.DjList;
 import com.mrando.azucardj.model.Item;
+import com.mrando.azucardj.model.Theme;
 import com.mrando.azucardj.service.Interfaces.IItemsService;
 
 import org.springframework.stereotype.Service;
@@ -12,8 +17,13 @@ import org.springframework.stereotype.Service;
 public class ItemsService implements IItemsService {
 
     private final ItemsRepository itemsRepository;
-    ItemsService(ItemsRepository itemsRepository) {
-      this.itemsRepository = itemsRepository;
+    private final ThemesRepository themesRepository;
+    private final DjListRepository djListRepository;
+
+    ItemsService(ItemsRepository itemsRepository, ThemesRepository themesRepository, DjListRepository djListRepository) {
+        this.itemsRepository = itemsRepository;
+        this.themesRepository = themesRepository;
+        this.djListRepository = djListRepository;
     }
 
     private ItemDTO toDto(Item item) {
@@ -26,8 +36,16 @@ public class ItemsService implements IItemsService {
     }
 
     @Override
-    public Item save(Item item) {
-        return itemsRepository.save(item);
+    public ItemDTO save(ItemRequest itemRequest) {
+        Theme theme = themesRepository.getReferenceById(itemRequest.themeId());
+        DjList djList = djListRepository.getReferenceById(itemRequest.djListId());
+        Item item = new Item();
+        item.setIdTheme(theme);
+        item.setDjLists(djList);
+        item.setInitTime(itemRequest.initTime());
+        item.setEndTime(itemRequest.endTime());
+        Item result = itemsRepository.save(item);
+        return toDto(result);
     }
 
     @Override
@@ -41,8 +59,8 @@ public class ItemsService implements IItemsService {
     }
 
     @Override
-    public List<Item> findByGenre(Integer idGenre) { //mrando
-        return itemsRepository.findAll();
+    public List<ItemDTO> findByGenre(Integer idGenre) { //mrando
+        return itemsRepository.findAll().stream().map(this::toDto).toList();
     }
 
     @Override

@@ -58,6 +58,7 @@ public class Network {
   }
 
   public Network orElse(Object object) {
+    System.err.println("Error" + object.toString());
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'orElse'");
   }
