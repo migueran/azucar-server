@@ -1,6 +1,7 @@
 package com.mrando.azucardj.model;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
@@ -13,7 +14,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToMany;
+// import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 // Clase que representa una Djlist de reproducción de música. Contiene información sobre el nombre de la Djlist, su descripción, el usuario que la creó y las canciones que contiene.
@@ -29,12 +30,13 @@ public class DjList {
   private List<User> owner;
   @Column(name = "init_date")
   private LocalDateTime initDate;
-  @OneToMany(
-    targetEntity = Item.class,
-    cascade = CascadeType.PERSIST,
-    mappedBy = "djLists"
-)
-  private List<Item> items;
+  // @OneToMany(
+  //   targetEntity = Item.class,
+  //   cascade = CascadeType.PERSIST,
+  //   mappedBy = "djLists"
+  // )
+  @ManyToMany(mappedBy = "djLists", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+  private List<Item> items = new ArrayList<>();
 
   public Integer getId() {
     return id;

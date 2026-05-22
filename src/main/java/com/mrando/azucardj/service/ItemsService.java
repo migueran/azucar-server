@@ -5,10 +5,13 @@ import com.mrando.azucardj.DTO.ItemRequest;
 import com.mrando.azucardj.repository.DjListRepository;
 import com.mrando.azucardj.repository.ItemsRepository;
 import com.mrando.azucardj.repository.ThemesRepository;
+
+import java.util.ArrayList;
 import java.util.List;
 import com.mrando.azucardj.model.DjList;
 import com.mrando.azucardj.model.Item;
 import com.mrando.azucardj.model.Theme;
+// import com.mrando.azucardj.model.User; //mrando
 import com.mrando.azucardj.service.Interfaces.IItemsService;
 
 import org.springframework.stereotype.Service;
@@ -37,15 +40,27 @@ public class ItemsService implements IItemsService {
 
     @Override
     public ItemDTO save(ItemRequest itemRequest) {
-        Theme theme = themesRepository.findById(itemRequest.themeId()).orElse(null);
-        System.err.println("Theme ID: " + theme.toString());
+        System.err.println("Theme ID: " + itemRequest.themeId());
         System.err.println("DjList ID: " + itemRequest.djListId());
-        DjList djList = djListRepository.findById(itemRequest.djListId()).orElse(null);
         Item item = new Item();
-        if (theme != null)
+        if (itemRequest.themeId() != null) {
+            Theme theme = themesRepository.findById(itemRequest.themeId()).orElse(null);
             item.setIdTheme(theme);
-        if (djList != null)
-            item.setDjLists(djList);
+        }
+        if (itemRequest.djListId() == null) {
+            item.setDjLists(new ArrayList<>());
+        }
+        else {
+            DjList djList = djListRepository.findById(itemRequest.djListId()).orElse(null);
+            // 2. Si la lista NO es null, pero el cliente mandó objetos vacíos por error
+            // (por ejemplo: un JSON con "objetosB": [ {} ] que genera elementos con ID null)
+            // filtramos para quedarnos SOLO con los que sí tienen un ID válido.
+            List<DjList> djLists = item.getDjLists();
+            djLists.add(djList);
+            item.setDjLists(djLists);
+        }
+        // User owner = userRepository.getReferenceById(djListRequest.ownerId());
+        // item.setidOwner(List.of(owner)); // mrando // viene del controller
         item.setInitTime(itemRequest.initTime());
         item.setEndTime(itemRequest.endTime());
         Item result = itemsRepository.save(item);

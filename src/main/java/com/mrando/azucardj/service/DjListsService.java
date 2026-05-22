@@ -36,7 +36,7 @@ public class DjListsService implements IDjListsService {
     public void save(DjListRequest djListRequest) {
         DjList djList = new DjList();
         djList.setName(djListRequest.name());
-        if (djListRequest.ownerId() != null) {
+        if (djListRequest.ownerId() != null) { //mrando // viene del controller
             User owner = userRepository.getReferenceById(djListRequest.ownerId());
             djList.setidOwner(List.of(owner));
         }

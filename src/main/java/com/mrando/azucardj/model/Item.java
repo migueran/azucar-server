@@ -1,5 +1,6 @@
 package com.mrando.azucardj.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
@@ -12,7 +13,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
@@ -32,9 +32,14 @@ public class Item {
   @OneToOne(targetEntity = Theme.class, cascade = CascadeType.PERSIST)
   @JoinColumn(name = "id_theme")
   private Theme theme;
-  @ManyToOne(targetEntity = DjList.class)
-  @JoinColumn(name = "djLists_id")
-  private DjList djLists;
+  //@ManyToOne(targetEntity = DjList.class)
+  @ManyToMany(targetEntity = DjList.class, fetch = FetchType.EAGER)
+  @JoinTable(
+    name = "item_djlist",
+    joinColumns = @JoinColumn(name = "id_item", referencedColumnName = "id"),
+    inverseJoinColumns = @JoinColumn(name = "id_djlist", referencedColumnName = "id")
+  )
+  private List<DjList> djLists = new ArrayList<>();
 
   public Integer getId() {
     return id;
@@ -76,11 +81,11 @@ public class Item {
     this.theme = idTheme;
   }
 
-  public DjList getDjLists() {
-    return djLists;
+  public List<DjList> getDjLists() {
+    return djLists.isEmpty() ? List.of() : djLists;
   }
 
-  public void setDjLists(DjList djLists) {
+  public void setDjLists(List<DjList> djLists ) {
     this.djLists = djLists;
   }
 
