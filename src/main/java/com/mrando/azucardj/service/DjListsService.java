@@ -16,11 +16,14 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class DjListsService implements IDjListsService {
 
+    private final UsersService usersService;
+
     @Autowired
     private DjListRepository djListRepository;
 
-    @Autowired
-    private UserRepository userRepository;
+    DjListsService(UsersService usersService) {
+      this.usersService = usersService;
+    }
 
     private DjListDTO toDto(DjList djList) {
         return new DjListDTO(djList);
@@ -33,13 +36,18 @@ public class DjListsService implements IDjListsService {
     }
 
     @Override
-    public void save(DjListRequest djListRequest) {
+    public void save(DjListRequest djListRequest, String username) {
+        User owner = usersService.findByUsername(username);
+        // .getProfile();
+        if (owner == null) {
+            throw new RuntimeException("El usuario no tiene un perfil asociado");
+        }
         DjList djList = new DjList();
         djList.setName(djListRequest.name());
-        if (djListRequest.ownerId() != null) { //mrando // viene del controller
-            User owner = userRepository.getReferenceById(djListRequest.ownerId());
-            djList.setidOwner(List.of(owner));
-        }
+        //if (djListRequest.ownerId() != null) { //mrando // viene del controller
+            //User owner = userRepository.getReferenceById(djListRequest.ownerId());
+        djList.setidOwner(List.of(owner));
+        //}
         djListRepository.save(djList);
     }
 

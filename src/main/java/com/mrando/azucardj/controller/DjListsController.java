@@ -10,6 +10,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,8 +33,12 @@ public class DjListsController {
     @PostMapping
     @Operation(summary = "Crear DjList", description = "Registra una nueva lista de reproducción DJ")
     @ApiResponse(responseCode = "200", description = "DjList creada exitosamente")
-    public void save(@RequestBody DjListRequest djListRequest) {
-        djListsService.save(djListRequest);
+    public void save(
+        @RequestBody DjListRequest djListRequest,
+        @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        String username = userDetails.getUsername();
+        djListsService.save(djListRequest, username);
     }
 
     @GetMapping("/{id}")

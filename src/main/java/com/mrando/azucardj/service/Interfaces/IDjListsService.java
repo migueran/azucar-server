@@ -9,7 +9,7 @@ import com.mrando.azucardj.DTO.DjListRequest;
 @Service
 public interface IDjListsService {
   List<DjListDTO> fetch();
-  void save(DjListRequest djListRequest);
+  void save(DjListRequest djListRequest, String username);
   DjListDTO findById(Integer idDjList);
   DjListDTO findByName(String name);
   List<DjListDTO> findByOwner(Integer idOwner);
