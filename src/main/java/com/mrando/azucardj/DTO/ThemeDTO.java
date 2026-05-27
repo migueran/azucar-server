@@ -1,7 +1,6 @@
 package com.mrando.azucardj.DTO;
 
 import com.mrando.azucardj.model.Artist;
-import com.mrando.azucardj.model.Genre;
 import com.mrando.azucardj.model.Theme;
 import java.util.List;
 
