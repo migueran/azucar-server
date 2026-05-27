@@ -36,19 +36,30 @@ public class DjListsService implements IDjListsService {
     }
 
     @Override
-    public void save(DjListRequest djListRequest, String username) {
+    public DjListDTO save(DjListRequest djListRequest, String username) {
         User owner = usersService.findByUsername(username);
-        // .getProfile();
-        if (owner == null) {
+        if (owner == null)
             throw new RuntimeException("El usuario no tiene un perfil asociado");
-        }
         DjList djList = new DjList();
         djList.setName(djListRequest.name());
-        //if (djListRequest.ownerId() != null) { //mrando // viene del controller
-            //User owner = userRepository.getReferenceById(djListRequest.ownerId());
-        djList.setidOwner(List.of(owner));
-        //}
-        djListRepository.save(djList);
+        djList.setOwner(List.of(owner));
+        return toDto(djListRepository.save(djList));
+    }
+
+    @Override
+    public DjListDTO update(Integer id, DjListRequest djListRequest, String username) {
+        User owner = usersService.findByUsername(username);
+        if (owner == null)
+            throw new RuntimeException("El usuario no tiene un perfil asociado");
+        DjList djList = djListRepository.findById(
+            id
+        ).orElseThrow(() -> new RuntimeException("DjList no encontrada"));
+        if (!djList.getOwner().contains(owner))
+            throw new RuntimeException(
+                "El usuario no es el propietario de esta lista"
+            );
+        djList.setName(djListRequest.name());
+        return toDto(djListRepository.save(djList));
     }
 
     @Override
@@ -70,4 +81,19 @@ public class DjListsService implements IDjListsService {
         return djListRepository.findByOwner(idOwner).stream().map(this::toDto).toList();
     }
 
+    @Override
+    @Transactional
+    public void delete(Integer id, String username) {
+        User owner = usersService.findByUsername(username);
+        if (owner == null)
+            throw new RuntimeException("El usuario no tiene un perfil asociado");
+        DjList djList = djListRepository.findById(
+            id
+        ).orElseThrow(() -> new RuntimeException("DjList no encontrada"));
+        if (!djList.getOwner().contains(owner))
+            throw new RuntimeException(
+                "El usuario no es el propietario de esta lista"
+            );
+        djListRepository.delete(djList);
+    }
 }

@@ -54,11 +54,11 @@ public class DjList {
     this.name = name;
   }
 
-  public List<User> getIdOwner() {
+  public List<User> getOwner() {
     return owner;
   }
 
-  public void setidOwner(List<User> owner) {
+  public void setOwner(List<User> owner) {
     this.owner = owner;
   }
 
@@ -84,7 +84,7 @@ public class DjList {
 
   public DjList orElse(Object object) {
     System.err.println("Error" + object.toString());
-    // TODO Auto-generated method stub
+    // TODO Auto-generated method stub //mrando
     throw new UnsupportedOperationException("Unimplemented method 'orElse'");
   }
 

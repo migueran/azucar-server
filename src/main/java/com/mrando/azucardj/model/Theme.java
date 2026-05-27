@@ -36,6 +36,7 @@ public class Theme {
   public Theme() {}
 
   public Theme(ThemeDTO themeDTO) {
+    this.id = themeDTO.id();
     this.name = themeDTO.name();
     this.video = themeDTO.video() != null ? new Video(
       themeDTO.video().id(), themeDTO.video().name(), themeDTO.video().url()

@@ -35,16 +35,16 @@ public record ItemDTO(
     this(
       item.getId(),
       null,
-      item.getIdTheme() != null ? item.getIdTheme().getName() : null,
-      item.getIdTheme() != null && item.getIdTheme().getArtists() != null
-          ? item.getIdTheme().getArtists().stream().map(ArtistDTO::new).toList()
+      item.getTheme() != null ? item.getTheme().getName() : null,
+      item.getTheme() != null && item.getTheme().getArtists() != null
+          ? item.getTheme().getArtists().stream().map(ArtistDTO::new).toList()
           : List.of(),
-      item.getIdTheme() != null && item.getIdTheme().getGenres() != null
-          ? item.getIdTheme().getGenres().stream().map(GenreDTO::new).toList()
+      item.getTheme() != null && item.getTheme().getGenres() != null
+          ? item.getTheme().getGenres().stream().map(GenreDTO::new).toList()
           : List.of(),
       null,
-      item.getIdTheme() != null && item.getIdTheme().getVideo() != null
-          ? item.getIdTheme().getVideo().getUrl()
+      item.getTheme() != null && item.getTheme().getVideo() != null
+          ? item.getTheme().getVideo().getUrl()
           : null
     );
   }

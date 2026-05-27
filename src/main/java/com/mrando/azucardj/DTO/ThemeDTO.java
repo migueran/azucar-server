@@ -1,6 +1,7 @@
 package com.mrando.azucardj.DTO;
 
 import com.mrando.azucardj.model.Artist;
+import com.mrando.azucardj.model.Genre;
 import com.mrando.azucardj.model.Theme;
 import java.util.List;
 
@@ -50,6 +51,10 @@ import java.util.List;
 
     public VideoDTO getVideo() {
       return video;
+    }
+
+    public Theme toEntity() {
+      return new Theme(this);
     }
   }
 

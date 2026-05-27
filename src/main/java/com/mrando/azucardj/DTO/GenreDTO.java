@@ -18,4 +18,11 @@ public record GenreDTO(
       genre.getName()
     );
   }
+
+  public Object toEntity() {
+    Genre genre = new Genre();
+    genre.setId(this.id);
+    genre.setName(this.name);
+    return genre;
+  }
 }

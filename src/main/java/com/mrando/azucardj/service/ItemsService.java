@@ -1,32 +1,37 @@
 package com.mrando.azucardj.service;
 
-import com.mrando.azucardj.DTO.ItemDTO;
-import com.mrando.azucardj.DTO.ItemRequest;
-import com.mrando.azucardj.repository.DjListRepository;
-import com.mrando.azucardj.repository.ItemsRepository;
-import com.mrando.azucardj.repository.ThemesRepository;
-
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import com.mrando.azucardj.DTO.DjListDTO;
+import com.mrando.azucardj.DTO.ItemDTO;
+import com.mrando.azucardj.DTO.ItemRequest;
+import com.mrando.azucardj.DTO.ThemeDTO;
+import com.mrando.azucardj.repository.ItemsRepository;
+import org.springframework.stereotype.Service;
 import com.mrando.azucardj.model.DjList;
 import com.mrando.azucardj.model.Item;
-import com.mrando.azucardj.model.Theme;
-// import com.mrando.azucardj.model.User; //mrando
+import com.mrando.azucardj.model.User;
 import com.mrando.azucardj.service.Interfaces.IItemsService;
-
-import org.springframework.stereotype.Service;
 
 @Service
 public class ItemsService implements IItemsService {
 
     private final ItemsRepository itemsRepository;
-    private final ThemesRepository themesRepository;
-    private final DjListRepository djListRepository;
+    private final ThemesService themesService;
+    private final DjListsService djListsService;
+    private final UsersService usersService;
 
-    ItemsService(ItemsRepository itemsRepository, ThemesRepository themesRepository, DjListRepository djListRepository) {
+    ItemsService(
+        ItemsRepository itemsRepository,
+        ThemesService themesService,
+        DjListsService djListsService,
+        UsersService usersService
+    ) {
         this.itemsRepository = itemsRepository;
-        this.themesRepository = themesRepository;
-        this.djListRepository = djListRepository;
+        this.themesService = themesService;
+        this.djListsService = djListsService;
+        this.usersService = usersService;
     }
 
     private ItemDTO toDto(Item item) {
@@ -39,32 +44,57 @@ public class ItemsService implements IItemsService {
     }
 
     @Override
-    public ItemDTO save(ItemRequest itemRequest) {
-        System.err.println("Theme ID: " + itemRequest.themeId());
-        System.err.println("DjList ID: " + itemRequest.djListId());
+    public ItemDTO save(ItemRequest itemRequest, String username) {
+        User owner = usersService.findByUsername(username);
+        if (owner == null)
+            throw new RuntimeException("El usuario no tiene un perfil asociado");
         Item item = new Item();
         if (itemRequest.themeId() != null) {
-            Theme theme = themesRepository.findById(itemRequest.themeId()).orElse(null);
-            item.setIdTheme(theme);
+            Optional<ThemeDTO> themeDTO = themesService.findById(
+                itemRequest.themeId()
+            );
+            if(themeDTO.isPresent())
+                item.setTheme(themeDTO.get().toEntity());
         }
         if (itemRequest.djListId() == null) {
             item.setDjLists(new ArrayList<>());
         }
         else {
-            DjList djList = djListRepository.findById(itemRequest.djListId()).orElse(null);
-            // 2. Si la lista NO es null, pero el cliente mandó objetos vacíos por error
-            // (por ejemplo: un JSON con "objetosB": [ {} ] que genera elementos con ID null)
-            // filtramos para quedarnos SOLO con los que sí tienen un ID válido.
-            List<DjList> djLists = item.getDjLists();
-            djLists.add(djList);
+            DjListDTO djListDTO = djListsService.findById(itemRequest.djListId());
+            List<DjList> djLists = item.getDjLists().stream().filter(
+                dj -> dj.getId() != null
+            ).toList();
+            djLists.add(djListDTO.toEntity());
             item.setDjLists(djLists);
         }
-        // User owner = userRepository.getReferenceById(djListRequest.ownerId());
-        // item.setidOwner(List.of(owner)); // mrando // viene del controller
         item.setInitTime(itemRequest.initTime());
         item.setEndTime(itemRequest.endTime());
-        Item result = itemsRepository.save(item);
-        return toDto(result);
+        return toDto(itemsRepository.save(item));
+    }
+
+    @Override
+    public ItemDTO update(Integer id, ItemRequest itemRequest, String username) {
+        Item item = itemsRepository.findById(id).orElse(null);
+        if (item == null)
+            throw new RuntimeException("Ítem no encontrado");
+        if (itemRequest.themeId() != null) {
+            Optional<ThemeDTO> themeDTO = themesService.findById(
+                itemRequest.themeId()
+            );
+            if(themeDTO.isPresent())
+                item.setTheme(themeDTO.get().toEntity());
+        }
+        if (itemRequest.djListId() != null) { //mrando //es un list
+            DjListDTO djListDTO = djListsService.findById(
+                itemRequest.djListId()
+            );
+            List<DjList> djLists = item.getDjLists();
+            djLists.add(djListDTO.toEntity());
+            item.setDjLists(djLists);
+        }
+        item.setInitTime(itemRequest.initTime());
+        item.setEndTime(itemRequest.endTime());
+        return toDto(itemsRepository.save(item));
     }
 
     @Override
@@ -86,4 +116,16 @@ public class ItemsService implements IItemsService {
     public List<ItemDTO> findByTheme(Integer idTheme) {
         return itemsRepository.findAll().stream().map(this::toDto).toList();
     }
+
+    @Override
+    public void delete(Integer id, String username) {
+        User owner = usersService.findByUsername(username);
+        if (owner == null)
+            throw new RuntimeException("El usuario no tiene un perfil asociado");
+        Item item = itemsRepository.findById(id).orElse(null);
+        if (item == null)
+            throw new RuntimeException("Ítem no encontrado");
+        itemsRepository.delete(item);
+    }
+
 }

@@ -5,15 +5,13 @@ import java.util.List;
 import com.mrando.azucardj.DTO.ItemDTO;
 import com.mrando.azucardj.DTO.ItemRequest;
 import com.mrando.azucardj.service.ItemsService;
-
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.ui.Model;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
 
@@ -35,8 +33,21 @@ public class ItemsController {
     @PostMapping
     @Operation(summary = "Crear ítem", description = "Registra un nuevo ítem en una DjList")
     @ApiResponse(responseCode = "200", description = "Ítem creado exitosamente")
-    public ItemDTO save(@RequestBody ItemRequest itemRequest) {
-        return itemsService.save(itemRequest);
+    public ItemDTO save(
+        @RequestBody ItemRequest itemRequest,
+        @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        return itemsService.save(itemRequest, userDetails.getUsername());
+    }
+
+    @PutMapping("/{id}")
+    @Operation(summary = "Actualizar ítem", description = "Actualiza un ítem existente en una DjList")
+    @ApiResponse(responseCode = "200", description = "Ítem actualizado exitosamente")
+    public ItemDTO update(
+        @PathVariable Integer id,
+        @RequestBody ItemRequest itemRequest,
+        @AuthenticationPrincipal UserDetails userDetails) {
+        return itemsService.update(id, itemRequest, userDetails.getUsername());
     }
 
     @GetMapping("/{id}")

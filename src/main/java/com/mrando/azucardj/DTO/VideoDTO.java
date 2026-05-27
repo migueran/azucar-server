@@ -14,6 +14,14 @@ import com.mrando.azucardj.model.Video;
           video.getUrl()
         );
     }
+
+    public Object toEntity() {
+      Video video = new Video();
+      video.setId(this.id);
+      video.setName(this.name);
+      video.setUrl(this.url);
+      return video;
+    }
   }
 
 

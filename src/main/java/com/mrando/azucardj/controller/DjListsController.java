@@ -37,8 +37,18 @@ public class DjListsController {
         @RequestBody DjListRequest djListRequest,
         @AuthenticationPrincipal UserDetails userDetails
     ) {
-        String username = userDetails.getUsername();
-        djListsService.save(djListRequest, username);
+        djListsService.save(djListRequest, userDetails.getUsername());
+    }
+
+    @PutMapping("/{id}")
+    @Operation(summary = "Actualizar DjList", description = "Actualiza una lista de reproducción DJ existente")
+    @ApiResponse(responseCode = "200", description = "DjList actualizada exitosamente")
+    public void update(
+        @PathVariable Integer id,
+        @RequestBody DjListRequest djListRequest,
+        @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        djListsService.update(id, djListRequest, userDetails.getUsername());
     }
 
     @GetMapping("/{id}")
@@ -57,4 +67,5 @@ public class DjListsController {
         model.addAttribute("idOwner", idOwner);
         return djListsService.findByOwner(idOwner);
     }
+
 }

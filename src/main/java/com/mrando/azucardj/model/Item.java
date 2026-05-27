@@ -65,20 +65,20 @@ public class Item {
     return endTime;
   }
 
-  public List<User> getIdOwner() {
+  public List<User> getOwner() {
     return owner;
   }
 
-  public void setidOwner(List<User> owner) {
+  public void setOwner(List<User> owner) {
     this.owner = owner;
   }
 
-  public Theme getIdTheme() {
+  public Theme getTheme() {
     return theme;
   }
 
-  public void setIdTheme(Theme idTheme) {
-    this.theme = idTheme;
+  public void setTheme(Theme theme) {
+    this.theme = theme;
   }
 
   public List<DjList> getDjLists() {
@@ -94,8 +94,8 @@ public class Item {
       "id=" + id +
       ", initTime=" + initTime +
       ", endTime=" + endTime +
-      ", idOwner=" + owner +
-      ", idTheme=" + theme +
+      ", owner=" + owner +
+      ", theme=" + theme +
       '}';
   }
 }
