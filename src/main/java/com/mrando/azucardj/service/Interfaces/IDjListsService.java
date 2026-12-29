@@ -13,5 +13,9 @@ public interface IDjListsService {
   DjListDTO findById(Integer idDjList);
   DjListDTO findByName(String name);
   List<DjListDTO> findByOwner(Integer idOwner);
+  List<DjListDTO> findByItem(Integer idItem);
+  List<DjListDTO> findByTheme(Integer idTheme);
+  List<DjListDTO> findByGenre(Integer idGenre);
+  List<DjListDTO> findByArtist(Integer idArtist);
   void delete(Integer id, String username);
 }

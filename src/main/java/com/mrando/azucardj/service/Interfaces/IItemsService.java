@@ -14,5 +14,7 @@ public interface IItemsService {
     List<ItemDTO> findByOwner(Integer idOwner);
     List<ItemDTO> findByGenre(Integer idGenre);
     List<ItemDTO> findByTheme(Integer idTheme);
+    List<ItemDTO> findByDjList(Integer idDjList);
+    List<ItemDTO> findByArtist(Integer idArtist);
     void delete(Integer id, String username);
 }

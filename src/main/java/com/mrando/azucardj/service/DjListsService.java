@@ -83,6 +83,30 @@ public class DjListsService implements IDjListsService {
 
     @Override
     @Transactional
+    public List<DjListDTO> findByItem(Integer idItem) {
+        return djListRepository.findByItems(idItem).stream().map(this::toDto).toList();
+    }
+
+    @Override
+    @Transactional
+    public List<DjListDTO> findByTheme(Integer idTheme) {
+        return djListRepository.findByItems_Theme_Id(idTheme).stream().distinct().map(this::toDto).toList();
+    }
+
+    @Override
+    @Transactional
+    public List<DjListDTO> findByGenre(Integer idGenre) {
+        return djListRepository.findByItems_Theme_Genres_Id(idGenre).stream().distinct().map(this::toDto).toList();
+    }
+
+    @Override
+    @Transactional
+    public List<DjListDTO> findByArtist(Integer idArtist) {
+        return djListRepository.findByItems_Theme_Artists_Id(idArtist).stream().distinct().map(this::toDto).toList();
+    }
+
+    @Override
+    @Transactional
     public void delete(Integer id, String username) {
         User owner = usersService.findByUsername(username);
         if (owner == null)

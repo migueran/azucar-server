@@ -61,15 +61,36 @@ public class ItemsController {
     @GetMapping("/owner/{idOwner}")
     @Operation(summary = "Buscar ítems por propietario", description = "Retorna ítems de un usuario dado su ID")
     @ApiResponse(responseCode = "200", description = "Ítems del propietario obtenidos exitosamente")
-    public List<ItemDTO> getByOwner(@RequestParam Integer idOwner) {
+    public List<ItemDTO> getByOwner(@PathVariable Integer idOwner) {
         return itemsService.findByOwner(idOwner);
     }
 
     @GetMapping("/theme/{idTheme}")
     @Operation(summary = "Buscar ítems por tema", description = "Retorna ítems asociados a un tema dado su ID")
     @ApiResponse(responseCode = "200", description = "Ítems del tema obtenidos exitosamente")
-    public List<ItemDTO> getByTheme(@RequestParam Integer idTheme) {
+    public List<ItemDTO> getByTheme(@PathVariable Integer idTheme) {
         return itemsService.findByTheme(idTheme);
+    }
+
+    @GetMapping("/genre/{idGenre}")
+    @Operation(summary = "Buscar ítems por género", description = "Retorna ítems cuyo tema pertenece al género dado")
+    @ApiResponse(responseCode = "200", description = "Ítems del género obtenidos exitosamente")
+    public List<ItemDTO> getByGenre(@PathVariable Integer idGenre) {
+        return itemsService.findByGenre(idGenre);
+    }
+
+    @GetMapping("/djlist/{idDjList}")
+    @Operation(summary = "Buscar ítems por DjList", description = "Retorna ítems pertenecientes a una DjList dado su ID")
+    @ApiResponse(responseCode = "200", description = "Ítems de la DjList obtenidos exitosamente")
+    public List<ItemDTO> getByDjList(@PathVariable Integer idDjList) {
+        return itemsService.findByDjList(idDjList);
+    }
+
+    @GetMapping("/artist/{idArtist}")
+    @Operation(summary = "Buscar ítems por artista", description = "Retorna ítems cuyo tema incluye al artista dado")
+    @ApiResponse(responseCode = "200", description = "Ítems del artista obtenidos exitosamente")
+    public List<ItemDTO> getByArtist(@PathVariable Integer idArtist) {
+        return itemsService.findByArtist(idArtist);
     }
 
 }

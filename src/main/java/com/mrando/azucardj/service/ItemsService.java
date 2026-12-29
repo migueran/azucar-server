@@ -104,17 +104,37 @@ public class ItemsService implements IItemsService {
 
     @Override
     public List<ItemDTO> findByOwner(Integer idOwner) {
-        return itemsRepository.findAll().stream().map(this::toDto).toList();
+        return itemsRepository.findByOwner_Id(
+            idOwner
+        ).stream().map(this::toDto).toList();
     }
 
     @Override
-    public List<ItemDTO> findByGenre(Integer idGenre) { //mrando
-        return itemsRepository.findAll().stream().map(this::toDto).toList();
+    public List<ItemDTO> findByGenre(Integer idGenre) {
+        return itemsRepository.findByTheme_Genres_Id(
+            idGenre
+        ).stream().map(this::toDto).toList();
     }
 
     @Override
     public List<ItemDTO> findByTheme(Integer idTheme) {
-        return itemsRepository.findAll().stream().map(this::toDto).toList();
+        return itemsRepository.findByTheme_Id(
+            idTheme
+        ).stream().map(this::toDto).toList();
+    }
+
+    @Override
+    public List<ItemDTO> findByDjList(Integer idDjList) {
+        return itemsRepository.findByDjLists_Id(
+            idDjList
+        ).stream().map(this::toDto).toList();
+    }
+
+    @Override
+    public List<ItemDTO> findByArtist(Integer idArtist) {
+        return itemsRepository.findByTheme_Artists_Id(
+            idArtist
+        ).stream().map(this::toDto).toList();
     }
 
     @Override

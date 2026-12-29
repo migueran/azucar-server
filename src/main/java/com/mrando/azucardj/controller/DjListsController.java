@@ -68,4 +68,32 @@ public class DjListsController {
         return djListsService.findByOwner(idOwner);
     }
 
+    @GetMapping("/item/{idItem}")
+    @Operation(summary = "Buscar DjLists por ítem", description = "Retorna listas de reproducción que contienen el ítem dado")
+    @ApiResponse(responseCode = "200", description = "Listas obtenidas exitosamente")
+    public List<DjListDTO> getByItem(@PathVariable Integer idItem) {
+        return djListsService.findByItem(idItem);
+    }
+
+    @GetMapping("/theme/{idTheme}")
+    @Operation(summary = "Buscar DjLists por tema", description = "Retorna listas de reproducción que contienen ítems con el tema dado")
+    @ApiResponse(responseCode = "200", description = "Listas obtenidas exitosamente")
+    public List<DjListDTO> getByTheme(@PathVariable Integer idTheme) {
+        return djListsService.findByTheme(idTheme);
+    }
+
+    @GetMapping("/genre/{idGenre}")
+    @Operation(summary = "Buscar DjLists por género", description = "Retorna listas de reproducción cuyos ítems pertenecen al género dado")
+    @ApiResponse(responseCode = "200", description = "Listas obtenidas exitosamente")
+    public List<DjListDTO> getByGenre(@PathVariable Integer idGenre) {
+        return djListsService.findByGenre(idGenre);
+    }
+
+    @GetMapping("/artist/{idArtist}")
+    @Operation(summary = "Buscar DjLists por artista", description = "Retorna listas de reproducción cuyos ítems incluyen al artista dado")
+    @ApiResponse(responseCode = "200", description = "Listas obtenidas exitosamente")
+    public List<DjListDTO> getByArtist(@PathVariable Integer idArtist) {
+        return djListsService.findByArtist(idArtist);
+    }
+
 }

@@ -11,4 +11,8 @@ import com.mrando.azucardj.model.DjList;
 public interface DjListRepository extends JpaRepository<DjList, Integer> {
     DjList findByName(String name);
     List<DjList> findByOwner(Integer idOwner);
+    List<DjList> findByItems(Integer idItem);
+    List<DjList> findByItems_Theme_Id(Integer idTheme);
+    List<DjList> findByItems_Theme_Genres_Id(Integer idGenre);
+    List<DjList> findByItems_Theme_Artists_Id(Integer idArtist);
 }
